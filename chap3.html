@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Static Testing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+        .feature-card { transition: all 0.3s ease; }
+        .feature-card:hover { transform: scale(1.02); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .step-line { border-left: 2px dashed #cbd5e1; margin-left: 1rem; padding-left: 1.5rem; position: relative; }
+        .step-dot { position: absolute; left: -0.6rem; top: 0; width: 1rem; height: 1rem; border-radius: 50%; background: #3b82f6; }
+        .vs-badge { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 9999px; font-size: 0.75rem; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white py-12 shadow-md">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-3">Chapter 3: Static Testing</h1>
+            <div class="mt-4 inline-block bg-white/20 px-4 py-2 rounded-full text-sm">
+                <i class="fas fa-eye mr-2"></i> "Test sớm - Sửa rẻ - Chất lượng cao"
+                
+            </div>
+            <button class="bg-green-300 text-white px-3 py-2 rounded-full text-xs font-bold hover:bg-blue-100 transition-all">
+                <a href="index.html">🏠</a>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-10 max-w-5xl">
+
+        <!-- 3.1 Basics -->
+        <section id="basics" class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="bg-emerald-100 p-3 rounded-lg mr-4">
+                    <i class="fas fa-microchip text-emerald-600 text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold">3.1 Cơ bản về Kiểm thử tĩnh</h2>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <p class="mb-6 leading-relaxed text-lg italic">
+                    Khác với kiểm thử động (Dynamic Testing), kiểm thử tĩnh <strong>KHÔNG</strong> thực thi mã nguồn. Chúng ta kiểm tra tài liệu, bản vẽ kiến trúc hoặc code thông qua việc đọc/xem xét thủ công hoặc dùng công cụ.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-emerald-700 flex items-center">
+                            <i class="fas fa-check-double mr-2"></i> Sản phẩm có thể kiểm thử tĩnh
+                        </h3>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start"><i class="fas fa-file-alt mt-1 mr-2 text-slate-400"></i> Đặc tả yêu cầu (Requirements)</li>
+                            <li class="flex items-start"><i class="fas fa-code mt-1 mr-2 text-slate-400"></i> Mã nguồn (Source code)</li>
+                            <li class="flex items-start"><i class="fas fa-vial mt-1 mr-2 text-slate-400"></i> Test plans, Test cases, Test charters</li>
+                            <li class="flex items-start"><i class="fas fa-project-diagram mt-1 mr-2 text-slate-400"></i> Mô hình, bản thiết kế, hợp đồng</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-700 mb-3 underline">Giá trị cốt lõi:</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-sm">
+                                <span class="bg-green-500 text-white w-6 h-6 flex items-center justify-center rounded-full mr-3 text-xs">1</span>
+                                <span>Phát hiện lỗi sớm (Early Testing principle)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="bg-green-500 text-white w-6 h-6 flex items-center justify-center rounded-full mr-3 text-xs">2</span>
+                                <span>Tìm lỗi mà kiểm thử động khó thấy (Unreachable code)</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="bg-green-500 text-white w-6 h-6 flex items-center justify-center rounded-full mr-3 text-xs">3</span>
+                                <span>Giảm chi phí sửa lỗi (Cost-effective)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Static vs Dynamic -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-bold mb-6 text-center">Static vs Dynamic Testing <br>
+                <span class="vs-badge">Sự khác biệt</span></h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-emerald-50 p-6 rounded-xl border border-emerald-200">
+                    <h4 class="font-bold text-emerald-800 mb-3 uppercase">Static Testing</h4>
+                    <ul class="text-sm space-y-2">
+                        <li>✅ Tìm lỗi **trực tiếp** (Defects)</li>
+                        <li>✅ Áp dụng cho cả sản phẩm không thực thi được (docs)</li>
+                        <li>✅ Đo lường khả năng bảo trì (maintainability)</li>
+                        <li>✅ Thường tìm thấy lỗi trong Requirements/Design</li>
+                    </ul>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                    <h4 class="font-bold text-blue-800 mb-3 uppercase">Dynamic Testing</h4>
+                    <ul class="text-sm space-y-2">
+                        <li>✅ Tìm thấy **Failure** (thất bại), sau đó mới suy ra lỗi</li>
+                        <li>✅ Chỉ áp dụng cho sản phẩm thực thi được (executable)</li>
+                        <li>✅ Đo lường hiệu năng, độ tin cậy khi chạy</li>
+                        <li>✅ Tập trung vào hành vi thực tế của hệ thống</li>
+                    </ul>
+                </div>
+                
+            </div>
+            <div class="mt-8 bg-amber-50 border border-amber-100 p-6 rounded-2xl">
+                    <h4 class="font-bold text-amber-800 text-sm mb-3 underline">Lỗi thường tìm thấy qua Static Testing:</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-[13px] text-amber-900">
+                        <div class="flex items-center gap-2"><i class="fas fa-bug text-amber-400"></i> Yêu cầu mâu thuẫn</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-bug text-amber-400"></i> Code không thể chạm tới</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-bug text-amber-400"></i> Biến chưa khai báo</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-bug text-amber-400"></i> Sai tiêu chuẩn đặt tên</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-bug text-amber-400"></i> Lỗ hổng bảo mật (Buffer overflow)</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-bug text-amber-400"></i> Thiếu test cases cho AC</div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- 3.2 Review Process -->
+        <section id="review" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 border-b-2 border-emerald-500 pb-2 flex items-center">
+                <i class="fas fa-users-cog mr-3 text-emerald-600"></i> 3.2 Quy trình Xem xét (Review Process)
+            </h2>
+            
+            <!-- Review Activities -->
+            <div class="space-y-6 mb-12">
+                <h3 class="text-xl font-bold text-emerald-700">Các hoạt động trong quy trình:</h3>
+                <div class="relative space-y-6 before:absolute before:left-[19px] before:top-2 before:h-[90%] before:w-0.5 before:bg-indigo-100">
+                    <div class="relative pl-12">
+                        <div class="absolute left-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-xs border-4 border-white">1</div>
+                        <h4 class="font-bold">Planning (Lập kế hoạch)</h4>
+                        <p class="text-sm text-slate-500">Xác định phạm vi, mục tiêu, tiêu chí thoát (exit criteria) và thời gian thực hiện.</p>
+                    </div>
+                    <div class="relative pl-12">
+                        <div class="absolute left-0 w-10 h-10 bg-indigo-500 text-white rounded-full flex items-center justify-center font-bold text-xs border-4 border-white">2</div>
+                        <h4 class="font-bold">Review Initiation (Khởi tạo)</h4>
+                        <p class="text-sm text-slate-500">Cung cấp tài liệu cho mọi người, giải thích vai trò và đảm bảo ai cũng sẵn sàng.</p>
+                    </div>
+                    <div class="relative pl-12">
+                        <div class="absolute left-0 w-10 h-10 bg-indigo-400 text-white rounded-full flex items-center justify-center font-bold text-xs border-4 border-white">3</div>
+                        <h4 class="font-bold">Individual Review (Tự kiểm tra)</h4>
+                        <p class="text-sm text-slate-500 italic">Cực kỳ quan trọng!</p>
+                        <p class="text-sm text-slate-500">Từng cá nhân tự đọc tài liệu, ghi lại các bất thường (anomalies) và câu hỏi.</p>
+                    </div>
+                    <div class="relative pl-12">
+                        <div class="absolute left-0 w-10 h-10 bg-indigo-300 text-white rounded-full flex items-center justify-center font-bold text-xs border-4 border-white">4</div>
+                        <h4 class="font-bold">Communication & Analysis (Họp thảo luận)</h4>
+                        <p class="text-sm text-slate-500">Họp để chốt xem bất thường nào là lỗi thực sự, ai sẽ sửa và quyết định chất lượng tài liệu.</p>
+                    </div>
+                    <div class="relative pl-12">
+                        <div class="absolute left-0 w-10 h-10 bg-indigo-200 text-white rounded-full flex items-center justify-center font-bold text-xs border-4 border-white">5</div>
+                        <h4 class="font-bold">Fixing & Reporting (Sửa lỗi & Báo cáo)</h4>
+                        <p class="text-sm text-slate-500">Tác giả sửa lỗi, báo cáo kết quả và đóng quy trình khi đạt Exit Criteria.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roles -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 mb-12">
+                <h3 class="text-xl font-bold mb-6 text-center text-emerald-700" >Vai trò trong Reviews (Roles)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="feature-card text-center">
+                        <div class="role-icon bg-blue-100 text-blue-600 mx-auto"><i class="fas fa-user-edit"></i></div>
+                        <h4 class="font-bold text-sm">Author (Tác giả)</h4>
+                        <p class="text-[11px] text-slate-500 mt-2">Người tạo ra tài liệu và có nhiệm vụ sửa lỗi sau review.</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="role-icon bg-purple-100 text-purple-600 mx-auto"><i class="fas fa-microphone"></i></div>
+                        <h4 class="font-bold text-sm">Moderator (Điều phối)</h4>
+                        <p class="text-[11px] text-slate-500 mt-2">Đảm bảo cuộc họp diễn ra hiệu quả, hòa giải tranh cãi.</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="role-icon bg-orange-100 text-orange-600 mx-auto"><i class="fas fa-pen-nib"></i></div>
+                        <h4 class="font-bold text-sm">Scribe (Thư ký)</h4>
+                        <p class="text-[11px] text-slate-500 mt-2">Ghi chép lại các lỗi mới tìm thấy và các quyết định.</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="role-icon bg-green-100 text-green-600 mx-auto"><i class="fas fa-eye"></i></div>
+                        <h4 class="font-bold text-sm">Reviewer (Người kiểm)</h4>
+                        <p class="text-[11px] text-slate-500 mt-2">Tìm lỗi từ các góc nhìn khác nhau (Dev, Tester, User).</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="role-icon bg-red-100 text-red-600 mx-auto"><i class="fas fa-user-shield"></i></div>
+                        <h4 class="font-bold text-sm">Review Leader</h4>
+                        <p class="text-[11px] text-slate-500 mt-2">Chịu trách nhiệm tổng thể, chọn người tham gia.</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="role-icon bg-slate-100 text-slate-600 mx-auto"><i class="fas fa-user-tie"></i></div>
+                        <h4 class="font-bold text-sm">Manager</h4>
+                        <p class="text-[11px] text-slate-500 mt-2">Quyết định review cái gì và cấp ngân sách/thời gian.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Types -->
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-emerald-700">Các loại Review (Review Types):</h3>
+                <div class="space-y-4">
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4">
+                            <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded">Mức 1</span>
+                            <h4 class="font-bold text-lg mt-2">Informal Review</h4>
+                        </div>
+                        <div class="md:w-3/4 text-sm text-slate-600">
+                            Không cần quy trình, không cần văn bản. Mục tiêu: Tìm lỗi nhanh. Thường là 2 người cùng xem qua code/tài liệu.
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4">
+                            <span class="bg-blue-100 text-blue-600 text-[10px] font-bold px-2 py-1 rounded">Mức 2</span>
+                            <h4 class="font-bold text-lg mt-2">Walkthrough</h4>
+                        </div>
+                        <div class="md:w-3/4 text-sm text-slate-600">
+                            <strong>Tác giả dẫn dắt.</strong> Mục tiêu: Giải thích, đào tạo, tạo sự đồng thuận. Reviewer có thể đọc trước hoặc không.
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4">
+                            <span class="bg-indigo-100 text-indigo-600 text-[10px] font-bold px-2 py-1 rounded">Mức 3</span>
+                            <h4 class="font-bold text-lg mt-2">Technical Review</h4>
+                        </div>
+                        <div class="md:w-3/4 text-sm text-slate-600">
+                            <strong>Moderator dẫn dắt.</strong> Tập trung vào giải pháp kỹ thuật, tính đúng đắn của thiết kế. Đòi hỏi chuyên gia tham gia.
+                        </div>
+                    </div>
+                    <div class="p-6 bg-indigo-600 text-white rounded-2xl flex flex-col md:flex-row gap-6 shadow-xl">
+                        <div class="md:w-1/4">
+                            <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-1 rounded border border-white/30">Mức 4</span>
+                            <h4 class="font-bold text-lg mt-2 uppercase tracking-tight">Inspection</h4>
+                        </div>
+                        <div class="md:w-3/4 text-sm opacity-90">
+                            <strong>Trang trọng nhất.</strong> Theo đúng quy trình 5 bước. Sử dụng checklist, đo lường metrics để cải tiến. Tác giả <strong>không được</strong> làm Moderator hay Thư ký.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Factors -->
+        <section class="mb-16 bg-emerald-900 text-white p-10 rounded-3xl shadow-2xl relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-star mr-3 text-yellow-400"></i> Yếu tố thành công (Success Factors)
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8 text-sm">
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-2"></i> Xác định mục tiêu rõ ràng và tiêu chí thoát (exit criteria).</li>
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-2"></i> Chia nhỏ tài liệu để review (Review small chunks).</li>
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-2"></i> Cung cấp đủ thời gian cho người tham gia chuẩn bị.</li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-2"></i> Có sự hỗ trợ từ ban quản lý (Management support).</li>
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-2"></i> Đào tạo kỹ năng cho các vai trò trong review.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-400 mr-2"></i> Coi review là một phần của văn hóa công ty.</li>
+                    </ul>
+                </div>
+            </div>
+            <i class="fas fa-clipboard-check absolute -bottom-10 -right-10 text-9xl text-white opacity-10"></i>
+        </section>
+
+        <!-- Example Box -->
+        <section class="mb-10">
+            <div class="bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-xl">
+                <h4 class="font-bold text-amber-800 mb-2 flex items-center">
+                    <i class="fas fa-lightbulb mr-2"></i> Ví dụ thực tế:
+                </h4>
+                <p class="text-sm text-amber-900 leading-relaxed">
+                    Bạn viết một tài liệu yêu cầu (Requirement) cho tính năng "Đăng nhập". Thay vì code xong rồi mới test xem có lỗi không (Dynamic), bạn gửi tài liệu đó cho 1 Dev và 1 BA xem trước. BA nhận ra bạn thiếu yêu cầu về "Quên mật khẩu", Dev nhận ra "Độ dài mật khẩu" chưa tối ưu cho bảo mật. <br>
+                    <strong>Kết quả:</strong> Bạn sửa lỗi ngay trên giấy, tốn 10 phút, thay vì phải sửa code và DB sau này mất cả ngày!
+                </p>
+            </div>
+        </section>
+        <!-- Interview Q&A Section -->
+            <section id="interview" class="mb-16 scroll-mt-20">
+                <div class="bg-amber-100/50 border border-amber-200 p-8 rounded-[2rem]">
+                    <h2 class="text-2xl font-bold mb-6 text-amber-900"><i class="fas fa-comments mr-3"></i>Góc Phỏng vấn (Interview Mastery)</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-5 rounded-xl shadow-sm">
+                            <p class="font-bold text-amber-900">1. Tại sao Static Testing lại rẻ hơn Dynamic Testing?</p>
+                            <p class="text-sm text-slate-600 mt-2 italic">Trả lời: Vì nó tìm lỗi ở giai đoạn sớm (Early Testing). Việc sửa một lỗi trong tài liệu Requirement chỉ mất vài phút, nhưng nếu lỗi đó lọt tới giai đoạn code hoặc production, chi phí sửa sẽ gấp hàng chục lần.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl shadow-sm">
+                            <p class="font-bold text-amber-900">2. "Individual Review" có thực sự cần thiết không?</p>
+                            <p class="text-sm text-slate-600 mt-2 italic">Trả lời: Có, đây là bước quan trọng nhất để tránh "tâm lý đám đông". Nếu không tự đọc trước, cuộc họp thảo luận sẽ tốn thời gian và dễ bỏ sót các lỗi chi tiết.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl shadow-sm">
+                            <p class="font-bold text-amber-900">3. Điểm khác biệt lớn nhất giữa Walkthrough và Inspection?</p>
+                            <p class="text-sm text-slate-600 mt-2 italic">Trả lời: Walkthrough do tác giả dẫn dắt và mục tiêu chính là đào tạo/hiểu tài liệu. Inspection vô cùng trang trọng, do Moderator dẫn dắt và mục tiêu chính là tìm lỗi tối đa bằng cách đo lường số liệu.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+    </main>
+
+    <footer class="bg-white py-12 border-t border-slate-200">
+        <div class="container mx-auto px-4 text-center text-slate-500 text-sm">
+            <p class="font-bold text-emerald-600 mb-2 uppercase tracking-widest">ISTQB CTFL v4.0 Study Guide</p>
+            <p>Học tập là một quá trình liên tục. Chúc bạn thành công!</p>
+        </div>
+    </footer>
+
+</body>
+</html>

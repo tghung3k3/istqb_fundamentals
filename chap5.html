@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTQB Master Guide - Chapter 5: Test Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; padding-top: 70px; }
+        
+        /* Navigation Styles */
+        .nav-link { @apply px-3 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors relative; }
+        .nav-link::after { content: ''; @apply absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all; }
+        .nav-link:hover::after { @apply w-full; }
+
+        .syllabus-box { @apply p-6 rounded-2xl border border-slate-200 bg-white mb-8 relative overflow-hidden; }
+        .syllabus-box::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #3b82f6; }
+        
+        .highlight-blue { @apply font-semibold text-blue-700; }
+        .example-block { @apply bg-amber-50 border-l-4 border-amber-400 p-4 my-4 text-sm; }
+        .term-tag { @apply bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-bold border border-slate-200; }
+        .exam-tip { @apply bg-rose-50 border border-rose-100 p-4 rounded-xl text-rose-800 text-sm mb-4; }
+        
+        /* Custom Scrollbar for Horizontal Nav on Mobile */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    
+</head>
+<body class="bg-slate-50 text-slate-900 ">
+
+    <!-- Top Navigation Bar (Horizontal) -->
+    <nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b border-slate-200 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2 shrink-0">
+                <div class="bg-blue-600 p-1.5 rounded-lg">
+                    <i class="fas fa-graduation-cap text-white text-xs"></i>
+                </div>
+                
+            </div>
+
+            <!-- Horizontal Links (Desktop) -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#5.1" class="nav-link">5.1 Planning</a>
+                <a href="#5.2" class="nav-link">5.2 Risk</a>
+                <a href="#5.3" class="nav-link">5.3 Monitoring</a>
+                <a href="#5.4" class="nav-link">5.4 Configuration</a>
+                <a href="#5.5" class="nav-link">5.5 Defects</a>
+            </div>
+
+            <!-- Action Button -->
+            <div class="hidden sm:block">
+                <button class="bg-slate-300 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-400 transition-all">
+                    <a href="index.html">🏠</a>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Sub-nav (Scrollable) -->
+        <div class="md:hidden flex space-x-6 px-4 py-2 overflow-x-auto border-t border-slate-100 hide-scrollbar bg-slate-50">
+            <a href="#5.1" class="text-xs font-bold text-slate-500 whitespace-nowrap">5.1 Planning</a>
+            <a href="#5.2" class="text-xs font-bold text-slate-500 whitespace-nowrap">5.2 Risk</a>
+            <a href="#5.3" class="text-xs font-bold text-slate-500 whitespace-nowrap">5.3 Monitoring</a>
+            <a href="#5.4" class="text-xs font-bold text-slate-500 whitespace-nowrap">5.4 Config</a>
+            <a href="#5.5" class="text-xs font-bold text-slate-500 whitespace-nowrap">5.5 Defects</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div>
+        
+        <!-- Header Section -->
+        <header class="bg-white border-b border-slate-200">
+            <div class="max-w-4xl mx-auto">
+                
+                <h1 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Chapter 5: Managing the Test Activities</h1>
+                <p class="text-md text-slate-500 leading-relaxed italic">Tập trung vào cách lập kế hoạch, kiểm soát rủi ro và quản lý luồng làm việc chuyên nghiệp trong dự án phần mềm.</p>
+                <br>
+            </div>
+        </header>
+
+        <div class="max-w-5xl mx-auto ">
+
+            <!-- 5.1 TEST PLANNING -->
+            <section id="5.1" class="syllabus-box">
+                <div class="flex items-center mb-6">
+                    <div class="bg-blue-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold">5.1 Test Planning</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="highlight-blue mb-2 font-bold">5.1.1 Mục đích của Test Plan:</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Test Plan không chỉ là một tài liệu; nó là quá trình tư duy để đối mặt với rủi ro, lịch trình và ngân sách. 
+                            Nó dùng để <span class="underline decoration-blue-300">giao tiếp với Stakeholders</span> và đảm bảo các hoạt động test tuân thủ chiến lược chung.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h4 class="font-bold text-xs uppercase mb-3 text-green-500">Nội dung điển hình:</h4>
+                            <ul class="text-[12px] space-y-1 ">
+                                <li>• Phạm vi & Mục tiêu (Scope/Objectives)</li>
+                                <li>• Giả định & Ràng buộc (Assumptions/Constraints)</li>
+                                <li>• Ma trận Rủi ro (Risk Register)</li>
+                                <li>• Cách tiếp cận (Test Approach)</li>
+                                <li>• Ngân sách & Lịch trình (Budget/Schedule)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h4 class="font-bold text-xs uppercase mb-3 text-blue-700">Tester trong Agile:</h4>
+                            <p class="text-[12px] mb-2"><strong>Release Planning:</strong> Tham gia viết User Story có thể test được, đánh giá rủi ro chất lượng tổng quát.</p>
+                            <p class="text-[12px]"><strong>Iteration Planning:</strong> Chia nhỏ User Story thành Task test cụ thể, ước lượng effort cho từng Task.</p>
+                        </div>
+                    </div>
+
+                    <!-- 5.1.3 Entry/Exit Criteria -->
+                    <div id="5.1.3" class="mt-8">
+                        <h3 class="highlight-blue mb-4 font-bold">5.1.3 Entry Criteria & Exit Criteria (Quan trọng khi phỏng vấn)</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-100">
+                                <h4 class="font-bold text-emerald-800 text-sm mb-3">Entry Criteria (Đầu vào)</h4>
+                                <ul class="text-xs space-y-2 text-emerald-700">
+                                    <li><i class="fas fa-check-circle mr-2"></i> Môi trường test sẵn sàng.</li>
+                                    <li><i class="fas fa-check-circle mr-2"></i> Test data đã được chuẩn bị.</li>
+                                    <li><i class="fas fa-check-circle mr-2"></i> Unit test/Smoke test đã Pass.</li>
+                                    <li><i class="fas fa-check-circle mr-2"></i> Testable Requirements có sẵn.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-rose-50 p-5 rounded-2xl border border-rose-100">
+                                <h4 class="font-bold text-rose-800 text-sm mb-3">Exit Criteria (Đầu ra)</h4>
+                                <ul class="text-xs space-y-2 text-rose-700">
+                                    <li><i class="fas fa-flag-checkered mr-2"></i> Đạt mức độ bao phủ (Coverage) mong muốn.</li>
+                                    <li><i class="fas fa-flag-checkered mr-2"></i> Không còn lỗi nghiêm trọng (Critical bugs).</li>
+                                    <li><i class="fas fa-flag-checkered mr-2"></i> Tất cả lỗi tìm thấy đã được báo cáo.</li>
+                                    <li><i class="fas fa-flag-checkered mr-2"></i> <strong>Hết thời gian/Ngân sách</strong> (cũng là tiêu chí dừng).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="example-block">
+                            <span class="font-bold">Agile Note:</span> Exit Criteria được gọi là <strong>Definition of Done (DoD)</strong>. Entry Criteria được gọi là <strong>Definition of Ready (DoR)</strong>.
+                        </div>
+                    </div>
+
+                    <!-- 5.1.4 Estimation -->
+                    <div id="5.1.4" class="mt-8">
+                        <h3 class="highlight-blue mb-4 font-bold">5.1.4 Các kỹ thuật Ước lượng (Estimation Techniques)</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                                <span class="term-tag">Metrics-based</span> <strong class="text-sm">Tỷ lệ (Ratios) & Ngoại suy (Extrapolation)</strong>
+                                <p class="text-xs text-slate-500 mt-1">Dựa trên dữ liệu dự án cũ (Ratios) hoặc dựa trên tiến độ hiện tại để dự đoán tương lai (Extrapolation).</p>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                                <span class="term-tag">Expert-based</span> <strong class="text-sm">Wideband Delphi (Planning Poker)</strong>
+                                <p class="text-xs text-slate-500 mt-1">Các chuyên gia ước lượng độc lập, sau đó thảo luận để đạt được sự đồng thuận.</p>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                                <span class="term-tag">Expert-based</span> <strong class="text-sm">Three-point Estimation (PERT)</strong>
+                                <p class="text-xs text-slate-500 mt-1 italic">Công thức: E = (Optimistic + 4*Likely + Pessimistic) / 6</p>
+                                <div class="mt-2 bg-white p-2 rounded border text-[10px]">
+                                    VD: a=6h, m=9h, b=18h &rarr; E = (6 + 36 + 18)/6 = 10h. Sai số: (18-6)/6 = 2h. Kết quả: 10 &plusmn; 2h.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.1.6 Test Pyramid -->
+                    <div id="5.1.6" class="mt-12 bg-slate-900 text-white p-8 rounded-[2rem]">
+                        <h3 class="text-xl font-bold mb-6 text-blue-400 font-bold">5.1.6 Mô hình Kim tự tháp (Test Pyramid)</h3>
+                        <div class="flex flex-col items-center">
+                            <div class="w-0 h-0 border-l-[60px] border-l-transparent border-r-[60px] border-r-transparent border-bottom-[100px] border-b-blue-500 mb-2"></div>
+                            <div class="w-48 bg-blue-700 p-2 text-center text-xs font-bold mb-1">UI / E2E Tests (Ít, chậm)</div>
+                            <div class="w-64 bg-blue-600 p-2 text-center text-xs font-bold mb-1">Service / Integration Tests</div>
+                            <div class="w-80 bg-blue-500 p-2 text-center text-xs font-bold">Unit Tests (Nhiều, nhanh, độc lập)</div>
+                        </div>
+                        <p class="text-[11px] mt-6 opacity-70 italic text-center">Lên cao: Độ chi tiết giảm, thời gian chạy tăng, độ phụ thuộc tăng.</p>
+                    </div>
+
+                    <!-- 5.1.7 Testing Quadrants -->
+                    <div class="mt-10">
+                        <h3 class="highlight-blue mb-4 font-bold">5.1.7 Testing Quadrants (Bốn vùng kiểm thử)</h3>
+                        <div class="grid grid-cols-2 gap-2 text-center font-bold text-[10px]">
+                            <div class="p-4 bg-blue-100 rounded-tl-2xl border border-blue-200">
+                                <div class="text-blue-800 mb-2">Q1 (Tech-facing)</div>
+                                <p class="font-normal text-slate-600 italic">Support team: Component, Unit tests (Automated)</p>
+                            </div>
+                            <div class="p-4 bg-green-100 rounded-tr-2xl border border-green-200">
+                                <div class="text-green-800 mb-2">Q2 (Business-facing)</div>
+                                <p class="font-normal text-slate-600 italic">Support team: Functional tests, User stories (Manual/Auto)</p>
+                            </div>
+                            <div class="p-4 bg-yellow-100 rounded-bl-2xl border border-yellow-200">
+                                <div class="text-yellow-800 mb-2">Q3 (Business-facing)</div>
+                                <p class="font-normal text-slate-600 italic">Critique product: UAT, Usability, Exploratory (Manual)</p>
+                            </div>
+                            <div class="p-4 bg-rose-100 rounded-br-2xl border border-rose-200">
+                                <div class="text-rose-800 mb-2">Q4 (Tech-facing)</div>
+                                <p class="font-normal text-slate-600 italic">Critique product: Performance, Security, Smoke (Tool-driven)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5.2 RISK MANAGEMENT -->
+            <br>
+            <section id="5.2" class="syllabus-box border-l-red-500">
+                <style>.syllabus-box#5.2::before { background: #ef4444; }</style>
+                <div class="flex items-center mb-6">
+                    <div class="bg-red-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-red-100">
+                        <i class="fas fa-biohazard"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-800">5.2 Risk Management</h2>
+                </div>
+
+                <div class="exam-tip">
+                    <strong>Câu hỏi phỏng vấn hay gặp:</strong> Hãy phân biệt Product Risk và Project Risk?
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-sm text-red-600">PROJECT RISKS (Rủi ro Dự án)</h4>
+                        <p class="text-xs text-slate-500 italic">Liên quan đến khả năng dự án đạt được mục tiêu kinh doanh/tiến độ.</p>
+                        <ul class="text-[12px] space-y-2">
+                            <li class="flex items-start"><i class="fas fa-times-circle mt-1 mr-2 text-red-400"></i> Thiếu nhân sự, kỹ năng kém.</li>
+                            <li class="flex items-start"><i class="fas fa-times-circle mt-1 mr-2 text-red-400"></i> Chậm trễ bàn giao môi trường, tài liệu.</li>
+                            <li class="flex items-start"><i class="fas fa-times-circle mt-1 mr-2 text-red-400"></i> Cắt giảm ngân sách, thay đổi ưu tiên.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-sm text-red-600">PRODUCT RISKS (Rủi ro Sản phẩm)</h4>
+                        <p class="text-xs text-slate-500 italic">Liên quan đến các đặc tính chất lượng của sản phẩm (ISO 25010).</p>
+                        <ul class="text-[12px] space-y-2">
+                            <li class="flex items-start"><i class="fas fa-bug mt-1 mr-2 text-red-400"></i> Chức năng sai hoặc bị thiếu.</li>
+                            <li class="flex items-start"><i class="fas fa-bug mt-1 mr-2 text-red-400"></i> Tính toán sai, crash ứng dụng.</li>
+                            <li class="flex items-start"><i class="fas fa-bug mt-1 mr-2 text-red-400"></i> Hiệu suất kém, lỗ hổng bảo mật.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-slate-50 p-6 rounded-2xl">
+                    <h3 class="font-bold text-slate-800 mb-4">Quy trình Risk-Based Testing (RBT)</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-4 text-xs font-bold text-center">
+                        <div class="flex-1 p-3 bg-white border border-slate-200 rounded-lg w-full">1. Risk Identification <br> <span class="font-normal text-[10px]">(Liệt kê rủi ro)</span></div>
+                        <i class="fas fa-chevron-right hidden md:block"></i>
+                        <div class="flex-1 p-3 bg-white border border-slate-200 rounded-lg w-full">2. Risk Assessment <br> <span class="font-normal text-[10px]">(Likelihood x Impact)</span></div>
+                        <i class="fas fa-chevron-right hidden md:block"></i>
+                        <div class="flex-1 p-3 bg-white border border-slate-200 rounded-lg w-full">3. Risk Mitigation <br> <span class="font-normal text-[10px]">(Dùng Test để giảm rủi ro)</span></div>
+                        <i class="fas fa-chevron-right hidden md:block"></i>
+                        <div class="flex-1 p-3 bg-white border border-slate-200 rounded-lg w-full">4. Risk Monitoring <br> <span class="font-normal text-[10px]">(Theo dõi hiệu quả)</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5.3 MONITORING & CONTROL -->
+            <section id="5.3" class="syllabus-box border-l-indigo-500">
+                <style>.syllabus-box#5.3::before { background: #6366f1; }</style>
+                <div class="flex items-center mb-6">
+                    <div class="bg-indigo-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold">5.3 Monitoring & Control</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-sm mb-4">Các loại Metrics phổ biến:</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs p-2 bg-slate-100 rounded">
+                                <span>Test Case Progress (Run/Not run)</span>
+                                <span class="font-bold">Test Progress</span>
+                            </div>
+                            <div class="flex justify-between text-xs p-2 bg-slate-100 rounded">
+                                <span>Defect Density / Defect Priorities</span>
+                                <span class="font-bold">Product Quality</span>
+                            </div>
+                            <div class="flex justify-between text-xs p-2 bg-slate-100 rounded">
+                                <span>Requirements/Code Coverage</span>
+                                <span class="font-bold">Coverage</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm mb-4">Báo cáo (Test Reporting):</h4>
+                        <p class="text-xs text-slate-600 mb-3">Syllabus phân biệt 2 loại báo cáo:</p>
+                        <ul class="text-[11px] space-y-2">
+                            <li><strong>1. Test Progress Report:</strong> Tạo ra trong quá trình monitoring để điều chỉnh (daily/weekly).</li>
+                            <li><strong>2. Test Completion Report:</strong> Tổng kết khi kết thúc một giai đoạn/project, đánh giá chất lượng sản phẩm so với mục tiêu ban đầu.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5.4 CONFIGURATION MANAGEMENT -->
+            <br>
+            <section id="5.4" class="syllabus-box border-l-yellow-500">
+                <style>.syllabus-box#5.4::before { background: #eab308; }</style>
+                <h2 class="text-2xl font-bold mb-4">5.4 Configuration Management (CM)</h2>
+                <div class="bg-yellow-50 border border-yellow-200 p-5 rounded-2xl text-sm leading-relaxed text-yellow-900">
+                    Mục đích: Đảm bảo <span class="font-bold italic">Integrity (Tính toàn vẹn)</span> của các Configuration Items (Code, Testware, Env). 
+                    Cho phép <strong>Revert (quay lại phiên bản cũ)</strong> và đảm bảo <strong>Traceability (Khả năng truy xuất)</strong> giữa Requirement - Test Case - Code.
+                </div>
+            </section>
+
+            <!-- 5.5 DEFECT MANAGEMENT -->
+            <section id="5.5" class="syllabus-box border-l-rose-500">
+                <style>.syllabus-box#5.5::before { background: #f43f5e; }</style>
+                 <br>
+                <div class="flex items-center mb-6">
+                    <div class="bg-rose-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-rose-100">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                   
+                    <h2 class="text-3xl font-bold text-slate-800">5.5 Defect Management</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-sm mb-4">Một Defect Report cần có gì?</h4>
+                        <div class="bg-white border p-4 rounded-xl text-xs space-y-2 shadow-sm">
+                            <p>• <strong>ID & Title:</strong> Ngắn gọn, súc tích.</p>
+                            <p>• <strong>Context:</strong> Test Case nào, Env nào, giai đoạn nào.</p>
+                            <p>• <strong>Description:</strong> Các bước tái hiện (Steps to Reproduce).</p>
+                            <p>• <strong>Expected/Actual:</strong> Mong đợi vs Thực tế.</p>
+                            <p>• <strong>Severity vs Priority:</strong> <br> - <i>Severity:</i> Tác động kỹ thuật. <br> - <i>Priority:</i> Thứ tự ưu tiên sửa lỗi.</p>
+                            <p>• <strong>Status:</strong> New, Assigned, Fixed, Closed, Rejected...</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-sm mb-4 text-slate-700">Mục tiêu của Defect Report:</h4>
+                        <ul class="text-[11px] space-y-3">
+                            <li class="flex items-center"><i class="fas fa-info-circle mr-3 text-rose-500"></i> Cung cấp đủ thông tin để fix lỗi.</li>
+                            <li class="flex items-center"><i class="fas fa-chart-pie mr-3 text-rose-500"></i> Theo dõi chất lượng của sản phẩm.</li>
+                            <li class="flex items-center"><i class="fas fa-lightbulb mr-3 text-rose-500"></i> Đưa ra ý tưởng cải thiện quy trình (Process Improvement).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 py-8 text-center">
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2: Testing in SDLC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        .section-header { border-left: 5px solid #3b82f6; padding-left: 1rem; }
+        .interview-box { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1px solid #fde68a; }
+        .example-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #bbf7d0; }
+        .badge { @apply px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider mr-2; }
+        .badge-blue { @apply bg-blue-100 text-blue-700; }
+        .badge-green { @apply bg-green-100 text-green-700; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed">
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-slate-200 z-[100]">
+        <div id="scroll-progress" class="h-full bg-blue-600 w-0 transition-all duration-150"></div>
+        
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full glass-nav z-50 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-extrabold tracking-tight">Chapter <span class="text-blue-600">2</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold text-sm text-slate-600">
+                <a href="#2.1" class="hover:text-blue-600">2.1 SDLC Context</a>
+                <a href="#2.2" class="hover:text-blue-600">2.2 Test Levels & Types</a>
+                <a href="#2.3" class="hover:text-blue-600">2.3 Maintenance</a>
+                <button class="bg-blue-300 text-white px-3 py-2 rounded-full text-xs font-bold hover:bg-blue-100 transition-all">
+                    <a href="index.html">🏠</a>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 pt-24 pb-20">
+        
+        <!-- Header -->
+        <header class="mb-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-black mb-4 text-slate-900">Testing Throughout the SDLC</h1>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto">Kiểm thử không phải là một giai đoạn biệt lập cuối dự án. Để thành công, kiểm thử phải thích ứng với từng mô hình SDLC, thực hiện sớm và liên tục để đảm bảo chất lượng từ đầu.</p>
+        </header>
+
+        <!-- 2.1 Context -->
+        <section id="2.1" class="mb-20">
+            <div class="section-header mb-8">
+                <h2 class="text-3xl font-extrabold">2.1 - Kiểm thử trong bối cảnh SDLC</h2>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 card-shadow mb-8">
+                <p class="mb-6">Mô hình SDLC (Software Development Lifecycle) định nghĩa cách các giai đoạn phát triển liên kết với nhau. Lựa chọn SDLC ảnh hưởng đến: <strong>Phạm vi, thời điểm, kỹ thuật và vai trò của Tester.</strong></p>
+                
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2">Sequential (Tuần tự)</h4>
+                        <p class="text-xs text-blue-700">VD: Waterfall, V-Model. Tester tham gia review sớm nhưng <strong>Dynamic Test</strong> chỉ có khi có code ở giai đoạn sau.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+                        <h4 class="font-bold text-indigo-800 mb-2 ">Iterative (Lặp)</h4>
+                        <p class="text-xs text-indigo-700">VD: Spiral, Prototyping. Mỗi vòng lặp giao một bản mẫu. Test diễn ra liên tục trên các increment.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100">
+                        <h4 class="font-bold text-purple-800 mb-2 ">Agile (Linh hoạt)</h4>
+                        <p class="text-xs text-purple-700">Thay đổi diễn ra liên tục. Ưu tiên tài liệu nhẹ nhàng, Automation mạnh mẽ và test dựa trên kinh nghiệm.</p>
+                    </div>
+                </div>
+
+                <div class="interview-box p-6 rounded-2xl">
+                    <h4 class="font-bold text-amber-900 mb-3 flex items-center">
+                        <i class="fas fa-star mr-2 text-amber-500"></i> Tip Phỏng vấn: SDLC & Testing
+                    </h4>
+                    <p class="text-sm text-amber-800 leading-relaxed italic">
+                        "Nếu người phỏng vấn hỏi 'Tại sao chúng ta phải quan tâm đến SDLC?', hãy trả lời: Vì SDLC quyết định khi nào tester bắt đầu (Early Testing), mức độ Automation cần thiết (Agile cần nhiều hơn) và cách chúng ta viết Test Case (TDD/BDD)."
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2.1.3 Testing as a Driver -->
+            <div id="2.1.3" class="bg-white rounded-3xl p-8 card-shadow mb-8">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-car-side mr-3 text-blue-600"></i> Testing dẫn dắt phát triển (TDD, ATDD, BDD)
+                </h3>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-24 shrink-0 font-bold text-blue-600 text-sm">TDD</div>
+                        <div class="text-sm"><strong>Test-Driven Development:</strong> Viết test trước -> Chạy lỗi (Red) -> Viết code vừa đủ để pass (Green) -> Refactor. Hướng dẫn coding qua test cases.</div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-24 shrink-0 font-bold text-indigo-600 text-sm">ATDD</div>
+                        <div class="text-sm"><strong>Acceptance TDD:</strong> Phái sinh test từ <strong>Acceptance Criteria</strong> (Tiêu chí nghiệm thu) như một phần của thiết kế hệ thống.</div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-24 shrink-0 font-bold text-purple-600 text-sm">BDD</div>
+                        <div class="text-sm"><strong>Behavior-Driven:</strong> Dùng ngôn ngữ tự nhiên (format <strong>Given/When/Then</strong>) để stakeholder dễ hiểu. Test này tự động hóa thành executable tests.</div>
+                    </div>
+                </div>
+                
+                <div class="example-box p-4 rounded-xl mt-6 text-sm">
+                    <span class="font-bold text-green-800 uppercase text-xs block mb-2">Ví dụ BDD:</span>
+                    <code class="block bg-white p-3 rounded border border-green-200">
+                        <strong>GIVEN:</strong> Người dùng ở trang đăng nhập<br>
+                        <strong>WHEN:</strong> Nhập đúng username và password<br>
+                        <strong>THEN:</strong> Hệ thống chuyển hướng tới Dashboard
+                    </code>
+                </div>
+            </div>
+
+            <!-- 2.1.4 DevOps -->
+            <div id="2.1.4" class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-slate-900 text-white rounded-3xl p-8">
+                    <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-infinity mr-3"></i> DevOps Benefits</h3>
+                    <ul class="text-sm space-y-3 opacity-90">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i> Fast Feedback (Phản hồi nhanh về chất lượng code)</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i> Thúc đẩy <strong>Shift Left</strong> qua CI/CD</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i> Giảm test thủ công lặp lại</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i> Tăng tính hiển thị của Non-functional test</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-3xl p-8 border border-slate-200">
+                    <h3 class="text-xl font-bold mb-4 text-rose-600 flex items-center"><i class="fas fa-exclamation-triangle mr-3"></i> DevOps Challenges</h3>
+                    <ul class="text-sm space-y-3 text-slate-600">
+                        <li>- Phải thiết lập pipeline phức tạp</li>
+                        <li>- Bảo trì công cụ CI/CD</li>
+                        <li>- Automation đòi hỏi nhiều nguồn lực</li>
+                        <li>- Vẫn cần Manual Testing từ góc độ người dùng</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2.1.5 Shift Left -->
+            <div id="2.1.5" class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-8 text-white card-shadow">
+                <h3 class="text-2xl font-bold mb-4">Shift Left - Chìa khóa vàng</h3>
+                <p class="mb-6 opacity-90">Dịch chuyển kiểm thử về phía "trái" (sớm hơn) trong SDLC. Không có nghĩa là bỏ test ở phía sau, mà là làm sớm nhất có thể.</p>
+                <div class="grid md:grid-cols-2 gap-6 text-sm">
+                    <div class="bg-white/10 p-4 rounded-xl">
+                        <h4 class="font-bold mb-2">Cách thực hiện:</h4>
+                        <ul class="space-y-2">
+                            <li>1. Review Spec: Tester review tài liệu yêu cầu ngay khi có bản nháp.</li>
+                            <li>2. Test Case First: Viết Test Case trước khi viết code</li>
+                            <li>3. Static Analysis: Sử dụng Static Analysis (Phân tích tĩnh) code trước khi test động.</li>
+                            <li>4. CI/CD: Test Non-functional sớm (Performance, Security). Tích hợp feedback nhanh thông qua test tự động khi commit code.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-xl">
+                        <h4 class="font-bold mb-2">Ghi chú:</h4>
+                        <p>Shift Left có thể tốn thêm phí đào tạo và công sức lúc đầu, nhưng sẽ <strong>tiết kiệm rất nhiều chi phí</strong> sửa lỗi ở giai đoạn cuối.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.2 Test Levels & Types -->
+        <section id="2.2" class="mb-20">
+            <div class="section-header mb-8">
+                <h2 class="text-3xl font-extrabold">2.2 - Cấp độ & Loại hình kiểm thử</h2>
+            </div>
+
+            <!-- Test Levels Table -->
+            <div id="2.2.1" class="bg-white rounded-3xl p-8 card-shadow mb-8 overflow-hidden">
+                <h3 class="text-xl font-bold mb-6">2.2.1 Test Levels (Các cấp độ)</h3>
+                <div class="overflow-hidden border border-slate-100 rounded-2xl">
+                    <table class="w-full text-left text-[13px]">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-4">Level</th>
+                                <th class="p-4">Đối tượng (Object)</th>
+                                <th class="p-4">Trách nhiệm</th>
+                                <th class="p-4">Mục tiêu chính</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold">Component (Unit)</td>
+                                <td class="p-4 italic">Hàm, lớp, module cô lập</td>
+                                <td class="p-4 text-rose-600 font-bold">Developer</td>
+                                <td class="p-4">Giảm rủi ro, lỗi logic hàm</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold">Component Integration</td>
+                                <td class="p-4 italic">Interface (giao tiếp) giữa các module</td>
+                                <td class="p-4 font-bold">Dev/Tester</td>
+                                <td class="p-4">Tương tác giữa các thành phần</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold bg-blue-50/50">System Testing</td>
+                                <td class="p-4 italic bg-blue-50/50">Toàn bộ hệ thống</td>
+                                <td class="p-4 font-bold text-blue-600 bg-blue-50/50">Independent Tester</td>
+                                <td class="p-4 bg-blue-50/50">Hành vi end-to-end, Non-functional</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold">System Integration</td>
+                                <td class="p-4 italic">Tương tác hệ thống khác</td>
+                                <td class="p-4 font-bold text-blue-600">Tester/Ops</td>
+                                <td class="p-4">Tương tác bên ngoài (API, DB, Web services)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-bold bg-emerald-50/50">Acceptance Testing</td>
+                                <td class="p-4 italic bg-emerald-50/50">Ứng dụng hoàn chỉnh, Bản phát hành chuẩn bị deploy</td>
+                                <td class="p-4 font-bold text-emerald-700 bg-emerald-50/50">User / Stakeholder</td>
+                                <td class="p-4 bg-emerald-50/50">Xác nhận độ sẵn sàng để triển khai (UAT)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Test Types -->
+            <h3 class="text-xl font-bold mb-6">2.2.2 Test Types</h3>
+            <div id="2.2.2" class="grid md:grid-cols-2 gap-8 mb-8 text-[13px]">
+                
+                <div class="bg-white rounded-3xl p-8 card-shadow border-t-4 border-blue-500">
+                    <h4 class="text-lg font-bold mb-4">Functional vs Non-Functional</h4>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="badge badge-blue">Functional</span> <strong>"WHAT the system does"</strong>. Kiểm tra tính đầy đủ, đúng đắn, phù hợp của các chức năng.
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="badge badge-green">Non-Functional</span> <strong>"HOW WELL it behaves"</strong>. Bao gồm 8 đặc tính ISO 25010: Performance, Security, Usability, Reliability, Maintainability, Portability, Compatibility, Safety.
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 card-shadow border-t-4 border-slate-800">
+                    <h4 class="text-lg font-bold mb-4">Black-box vs White-box</h4>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="badge badge-blue">Black-box</span> Specification-based. Test dựa trên tài liệu, không quan tâm code bên trong.
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="badge badge-green">White-box</span> Structure-based. Test dựa trên cấu trúc code, kiến trúc, data flow. Nhằm đạt độ bao phủ (coverage).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirmation vs Regression -->
+            <h3 class="text-xl font-bold mb-6">2.2.3. Confirmation Testing and Regression Testing </h3>
+            <div id="2.2.3" class="bg-white rounded-3xl p-8 card-shadow">
+                <h3 class="text-xl font-bold mb-6 text-center">Cần phân biệt rõ: Confirmation vs Regression</h3>
+                <div class="grid md:grid-cols-2 gap-0 border rounded-2xl overflow-hidden text-sm">
+                    <div class="p-6 border-r bg-rose-50">
+                        <h4 class="font-bold text-rose-700 mb-2 flex items-center"><i class="fas fa-check-double mr-2"></i> Confirmation Testing (Retest)</h4>
+                        <p class="text-rose-900 italic">"Kiểm tra xem con BUG cũ đã thực sự chết chưa? "</p>
+                        <p class="mt-2 text-xs">Thực hiện lại chính xác các bước đã lỗi để confirm fix.</p>
+                        <p class="mt-2 text-xs">Còn gọi là Re-testing. Kiểm tra xem lỗi đã thực sự được fix chưa bằng cách chạy lại chính test case đã fail.</p>
+                        <p class="mt-2 text-xs"><strong>Ví dụ:</strong> Lỗi "Nút Đăng nhập không hoạt động". Fix xong, tester click lại đúng nút đó xem có vào được không.</p>
+                        
+                    </div>
+                    <div class="p-6 bg-blue-50">
+                        <h4 class="font-bold text-blue-700 mb-2 flex items-center"><i class="fas fa-history mr-2"></i> Regression Testing (Hồi quy)</h4>
+                        <p class="text-blue-900 italic">"Việc fix BUG cũ có vô tình làm hỏng phần khác không?"</p>
+                        <p class="mt-2 text-xs">Thực hiện lại chính xác các bước đã lỗi để confirm fix.</p>
+                        <p class="mt-2 text-xs">Kiểm tra xem việc sửa lỗi hoặc thêm tính năng có làm hỏng các phần khác đang hoạt động tốt hay không.</p>
+                        <p class="mt-2 text-xs">Chạy lại các test cases cũ trên các phần không thay đổi. Ưu tiên <strong>Automation</strong>.</p>
+                        <p class="mt-2 text-xs"><strong>Ví dụ:</strong> Fix lỗi Đăng nhập xong, phải check xem tính năng Đăng ký có còn hoạt động không (vì có thể chung source code).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.3 Maintenance -->
+        <section id="2.3" class="mb-20">
+            <div class="section-header mb-8">
+                <h2 class="text-3xl font-extrabold">2.3 - Maintenance Testing (Kiểm thử bảo trì)</h2>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <p class="mb-6 italic">Thực hiện trên hệ thống <strong>đã vận hành (operational system)</strong>.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h4 class="font-bold text-sm mb-4 text-slate-500 uppercase tracking-widest">3 Triggers (Nguyên nhân):</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-start">
+                                <span class="w-6 h-6 bg-slate-100 rounded flex items-center justify-center mr-3 text-[10px] font-bold">1</span>
+                                <div><strong>Modifications:</strong> Thay đổi, nâng cấp tính năng, fix lỗi (Hot fix).</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-6 h-6 bg-slate-100 rounded flex items-center justify-center mr-3 text-[10px] font-bold">2</span>
+                                <div><strong>Upgrades/Migrations:</strong> Nâng cấp môi trường, chuyển OS, migration dữ liệu.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-6 h-6 bg-slate-100 rounded flex items-center justify-center mr-3 text-[10px] font-bold">3</span>
+                                <div><strong>Retirement:</strong> Khi hệ thống ngừng hoạt động (Test lưu trữ dữ liệu, khôi phục).</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <h4 class="font-bold text-sm mb-3">Impact Analysis (Phân tích tác động)</h4>
+                        <p class="text-xs leading-relaxed">Trước khi thay đổi hệ thống đang chạy, cần phân tích xem nó ảnh hưởng đến đâu. Điều này giúp xác định <strong>Phạm vi Regression Test</strong> cần thiết. Scope phụ thuộc vào: Rủi ro, Kích thước hệ thống và Kích thước thay đổi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recap Footer -->
+        <footer class="bg-slate-900 rounded-[3rem] p-12 text-center text-white">
+            <h2 class="text-2xl font-bold mb-4">Học thuộc hết chương 2 chưa?</h2>
+            
+            <p class="mt-8 text-slate-400 text-sm italic">Chưa thuộc thì học lại đi !!!</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Scroll progress logic
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + "%";
+        });
+    </script>
+</body>
+</html>

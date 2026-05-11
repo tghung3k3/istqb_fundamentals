@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6: Test Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .tool-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tool-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1); }
+        .benefit-bg { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); }
+        .risk-bg { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); }
+        .k-badge { @apply text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider inline-flex items-center; }
+        .k1 { @apply bg-green-100 text-green-700; }
+        .k2 { @apply bg-blue-100 text-blue-700; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-none tracking-tight">Chapter 6</h1>
+                </div>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+                <a href="#types" class="hover:text-indigo-600 transition-colors">Tool Types</a>
+                <a href="#benefits" class="hover:text-indigo-600 transition-colors">Benefits</a>
+                <a href="#risks" class="hover:text-indigo-600 transition-colors">Risks</a>
+                <button class="bg-slate-300 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-400 transition-all">
+                    <a href="index.html">🏠</a>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <!-- Header -->
+        <header class="mb-16 text-center md:text-left">
+
+            <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">Test Tools</h2>
+            <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+                Công cụ không thay thế tester, nhưng chúng giúp tester làm việc hiệu quả hơn, chính xác hơn và xử lý được những khối lượng công việc khổng lồ mà con người không thể làm thủ công.
+            </p>
+        </header>
+
+        <!-- 6.1 Tool Types -->
+        <section id="types" class="mb-20 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-10">
+                <h3 class="text-2xl font-extrabold tracking-tight">6.1 Phân loại công cụ hỗ trợ</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tool Category 1 -->
+                <div class="bg-white p-8 rounded-[2rem] tool-card border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 text-xl shadow-inner">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-3">Test Management</h4>
+                    <p class="text-sm text-slate-500 mb-4 italic">Tăng hiệu quả quản lý vòng đời SDLC.</p>
+                    <ul class="text-xs space-y-2 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-400"></i> Quản lý Requirements & Defects</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-400"></i> Quản lý cấu hình (Configuration)</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-blue-500 uppercase tracking-wider">VD: Jira, Zephyr, TestRail</div>
+                </div>
+
+                <!-- Tool Category 2 -->
+                <div class="bg-white p-8 rounded-[2rem] tool-card border border-slate-100">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6 text-xl shadow-inner">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-3">Static Testing Tools</h4>
+                    <p class="text-sm text-slate-500 mb-4 italic">Hỗ trợ review và phân tích tĩnh.</p>
+                    <ul class="text-xs space-y-2 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i> Kiểm tra coding standards</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-400"></i> Phân tích cấu trúc code không cần chạy</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-purple-500 uppercase tracking-wider">VD: SonarQube, Checkstyle</div>
+                </div>
+
+                <!-- Tool Category 3 -->
+                <div class="bg-white p-8 rounded-[2rem] tool-card border border-slate-100">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6 text-xl shadow-inner">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-3">Execution & Coverage</h4>
+                    <p class="text-sm text-slate-500 mb-4 italic">Chạy test tự động và đo độ bao phủ.</p>
+                    <ul class="text-xs space-y-2 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-amber-400"></i> Tự động chạy regression tests</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-amber-400"></i> Đo lường mã lệnh đã test bao nhiêu %</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-amber-500 uppercase tracking-wider">VD: Selenium, Appium, JaCoCo</div>
+                </div>
+
+                <!-- Tool Category 4 -->
+                <div class="bg-white p-8 rounded-[2rem] tool-card border border-slate-100">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mb-6 text-xl shadow-inner">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-3">Non-functional Tools</h4>
+                    <p class="text-sm text-slate-500 mb-4 italic">Thực hiện test khó làm bằng tay.</p>
+                    <ul class="text-xs space-y-2 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-rose-400"></i> Performance, Load, Stress Testing</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-rose-400"></i> Security Testing</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-rose-500 uppercase tracking-wider">VD: JMeter, LoadRunner, ZAP</div>
+                </div>
+
+                <!-- Tool Category 5 -->
+                <div class="bg-white p-8 rounded-[2rem] tool-card border border-slate-100">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 text-xl shadow-inner">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-3">DevOps & CI/CD</h4>
+                    <p class="text-sm text-slate-500 mb-4 italic">Hỗ trợ pipeline và luồng công việc.</p>
+                    <ul class="text-xs space-y-2 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Automated build & deployment</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-400"></i> Theo dõi workflow</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold text-emerald-500 uppercase tracking-wider">VD: Jenkins, GitLab CI, Docker</div>
+                </div>
+
+                <!-- Tool Category 6 -->
+                <div class="bg-indigo-900 p-8 rounded-[2rem] tool-card text-white">
+                    <div class="w-12 h-12 bg-white/10 text-white rounded-2xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                    <h4 class="font-bold mb-3">Others</h4>
+                    <p class="text-sm opacity-70 mb-4 italic">Bất kỳ công cụ nào hỗ trợ test.</p>
+                    <ul class="text-xs space-y-2 opacity-90">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400"></i> Collaboration: Slack, Teams</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-400"></i> Spreadsheets (Excel)</li>
+                    </ul>
+                    <p class="mt-4 text-[10px] font-bold text-indigo-300">"Excel cũng là một test tool!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6.2 Benefits and Risks -->
+        <section id="benefits" class="mb-12 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-10">
+                <h3 class="text-2xl font-extrabold tracking-tight">6.2 Lợi ích & Rủi ro của Tự động hóa</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Potential Benefits -->
+                <div class="benefit-bg p-10 rounded-[3rem] border border-green-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-10 text-6xl text-green-600">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-green-900 mb-8 flex items-center gap-3">
+                        <span class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm"><i class="fas fa-plus"></i></span>
+                        Lợi ích tiềm năng (Benefits)
+                    </h4>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <div class="text-green-600 mt-1"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-green-900">Tiết kiệm thời gian</p>
+                                <p class="text-xs text-green-700 leading-relaxed">Giảm công việc lặp lại (Regression test, nhập dữ liệu giống nhau nhiều lần).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-green-600 mt-1"><i class="fas fa-shield-alt"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-green-900">Tính nhất quán & Lặp lại</p>
+                                <p class="text-xs text-green-700 leading-relaxed">Tránh sai sót của con người. Tool luôn chạy test theo đúng thứ tự và tần suất.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-green-600 mt-1"><i class="fas fa-bullseye"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-green-900">Đánh giá khách quan</p>
+                                <p class="text-xs text-green-700 leading-relaxed">Đo lường các chỉ số phức tạp (độ bao phủ code) chính xác hơn con người.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-green-600 mt-1"><i class="fas fa-info-circle"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-green-900">Truy cập thông tin dễ dàng</p>
+                                <p class="text-xs text-green-700 leading-relaxed">Tự động tạo biểu đồ, báo cáo về tiến độ và tỉ lệ lỗi.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Potential Risks -->
+                <div id="risks" class="risk-bg p-10 rounded-[3rem] border border-rose-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-10 text-6xl text-rose-600">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-rose-900 mb-8 flex items-center gap-3">
+                        <span class="bg-rose-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm"><i class="fas fa-minus"></i></span>
+                        Rủi ro tiềm ẩn (Risks)
+                    </h4>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <div class="text-rose-600 mt-1"><i class="fas fa-cloud-sun"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-rose-900">Kỳ vọng không thực tế</p>
+                                <p class="text-xs text-rose-700 leading-relaxed">Nghĩ rằng tool sẽ giải quyết được mọi thứ hoặc cực kỳ dễ sử dụng.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-rose-600 mt-1"><i class="fas fa-calculator"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-rose-900">Ước tính sai lệch</p>
+                                <p class="text-xs text-rose-700 leading-relaxed">Không tính toán đúng thời gian/chi phí để bảo trì script khi phần mềm thay đổi.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-rose-600 mt-1"><i class="fas fa-hand-paper"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-rose-900">Lạm dụng công cụ</p>
+                                <p class="text-xs text-rose-700 leading-relaxed">Dùng tool cho những phần mà test thủ công (Manual) sẽ hiệu quả hơn.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-rose-600 mt-1"><i class="fas fa-link"></i></div>
+                            <div>
+                                <p class="font-bold text-sm text-rose-900">Phụ thuộc nhà cung cấp (Vendor Lock-in)</p>
+                                <p class="text-xs text-rose-700 leading-relaxed">Nhà cung cấp ngừng hỗ trợ tool hoặc tool không tương thích với nền tảng dev.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary & Tips -->
+        <div class="bg-slate-900 rounded-[3rem] p-12 text-white">
+            <div class="max-w-3xl mx-auto text-center">
+                <h4 class="text-2xl font-bold mb-6 text-indigo-400">Lưu ý quan trọng cho kỳ thi</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <h6 class="font-bold text-sm mb-2 text-indigo-300 uppercase tracking-widest italic">Điểm cốt lõi 01</h6>
+                        <p class="text-xs leading-relaxed opacity-80">Việc chỉ mua một công cụ không đảm bảo thành công. Thành công đòi hỏi nỗ lực giới thiệu, đào tạo và bảo trì liên tục.</p>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <h6 class="font-bold text-sm mb-2 text-indigo-300 uppercase tracking-widest italic">Điểm cốt lõi 02</h6>
+                        <p class="text-xs leading-relaxed opacity-80">Công cụ mã nguồn mở (Open-source) có rủi ro bị bỏ rơi (abandoned), không còn bản cập nhật mới khi công nghệ thay đổi.</p>
+                    </div>
+                </div>
+                <div class="mt-12 p-8 bg-indigo-600 rounded-3xl shadow-xl shadow-indigo-500/20">
+                    <h5 class="text-lg font-bold mb-2">Ghi nhớ: "Tool is a Facilitator, not a Silver Bullet"</h5>
+                    <p class="text-sm opacity-90 italic">Công cụ là phương tiện, không phải là "viên đạn bạc" giải quyết mọi vấn đề. Tư duy phản biện của con người vẫn là yếu tố quyết định.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>

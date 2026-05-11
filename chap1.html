@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTQB Chapter 1: Fundamentals of Testing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Lexend', sans-serif; }
+        .glass-morphism { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+        .topic-card { transition: all 0.3s ease; border: 1px solid #e2e8f0; }
+        .topic-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border-color: #3b82f6; }
+        .k-badge { @apply text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider; }
+        .k1 { @apply bg-green-100 text-green-700; }
+        .k2 { @apply bg-blue-100 text-blue-700; }
+        .example-box { border-left: 4px solid #10b981; background: #f0fdf4; }
+        .interview-tip { border-left: 4px solid #f59e0b; background: #fffbeb; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Sticky Header -->
+    <nav class="sticky top-0 z-50 glass-morphism border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3" >
+                
+                <div>
+                    <h1 class="font-bold text-lg leading-none">ISTQB</h1>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Chapter 1: Fundamentals</p>
+                </div>
+                <a href="index.html">🏠</a>
+            </div>
+            <div class="hidden lg:flex gap-6 text-sm font-medium text-slate-600">
+                <a href="#1.1" class="hover:text-blue-600">1.1 What is Testing?</a>
+                <a href="#1.3" class="hover:text-blue-600">1.3 7 Principles</a>
+                <a href="#1.4" class="hover:text-blue-600">1.4 Activities</a>
+                <a href="#1.5" class="hover:text-blue-600">1.5 Roles & Skills</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <!-- Intro Section -->
+        <header class="mb-16">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">Fundamentals of Testing</h2>
+            <p class="text-lg text-slate-600 max-w-3xl">Kiểm thử không chỉ là chạy thử phần mềm. Đó là một quá trình trí tuệ phức tạp nhằm đánh giá chất lượng, tìm lỗi và giảm thiểu rủi ro.</p>
+        </header>
+
+        <!-- 1.1 What is Testing? -->
+        <section id="1.1" class="mb-16 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <h3 class="text-2xl font-bold">1.1 Kiểm thử là gì?</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Objectives -->
+                <div class="bg-white p-8 rounded-3xl topic-card">
+                    <h4 class="font-bold text-blue-600 mb-4 uppercase text-xs tracking-widest">Mục tiêu kiểm thử (Typical Objectives)</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Đánh giá sản phẩm trung gian (Requirement, Design, Code)</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Kích hoạt lỗi (Failures) và tìm khiếm khuyết (Defects)</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Xây dựng sự tự tin về chất lượng cho Stakeholders</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Giảm mức độ rủi ro của phần mềm</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Xác nhận hệ thống đáp ứng nhu cầu người dùng (Validation)</li>
+                    </ul>
+                </div>
+
+                <!-- Testing vs Debugging -->
+                <div class="bg-white p-8 rounded-3xl topic-card border-l-4 border-l-orange-400">
+                    <h4 class="font-bold text-orange-600 mb-4 uppercase text-xs tracking-widest">Testing vs. Debugging</h4>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-2xl">
+                            <p class="font-bold text-sm mb-1 text-slate-700">Testing (Kiểm thử)</p>
+                            <p class="text-xs text-slate-500 italic italic">"Tìm ra lỗi bằng cách kích hoạt Failure hoặc phát hiện Defect."</p>
+                        </div>
+                        <div class="flex justify-center text-slate-300"><i class="fas fa-arrows-alt-v"></i></div>
+                        <div class="p-4 bg-slate-50 rounded-2xl">
+                            <p class="font-bold text-sm mb-1 text-slate-700">Debugging (Gỡ lỗi)</p>
+                            <p class="text-xs text-slate-500 italic">"Tìm nguyên nhân (Diagnosis), phân tích và loại bỏ lỗi."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.2 Concepts -->
+        <section id="1.2" class="mb-16 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <h3 class="text-2xl font-bold">1.2 Tại sao kiểm thử lại quan trọng?</h3>
+            </div>
+
+            <!-- Error/Defect/Failure/Root Cause -->
+            <div class="bg-slate-900 rounded-[2.5rem] p-10 text-white mb-8">
+                <h4 class="text-center font-bold mb-10 text-blue-400">Chuỗi quan hệ: Error → Defect → Failure</h4>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-blue-500/50">
+                            <i class="fas fa-brain text-2xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">Error (Mistake)</h5>
+                        <p class="text-[11px] opacity-70">Do con người hành động sai (áp lực thời gian, mệt mỏi).</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-yellow-500/50">
+                            <i class="fas fa-bug text-2xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">Defect (Bug/Fault)</h5>
+                        <p class="text-[11px] opacity-70">Sai sót nằm trong code hoặc tài liệu do Error tạo ra.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-red-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-red-500/50">
+                            <i class="fas fa-skull-crossbones text-2xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">Failure</h5>
+                        <p class="text-[11px] opacity-70">Sự kiện phần mềm không thực hiện đúng chức năng khi chạy.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-purple-500/50">
+                            <i class="fas fa-seedling text-2xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">Root Cause</h5>
+                        <p class="text-[11px] opacity-70">Nguyên nhân gốc rễ dẫn đến lỗi (thiếu training, quy trình kém).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="topic-card bg-white p-6 rounded-3xl">
+                    <h4 class="font-bold text-sm mb-4 uppercase tracking-widest text-slate-400">Testing vs. QA (Đừng nhầm lẫn!)</h4>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 p-4 border rounded-2xl">
+                            <div class="text-blue-600 font-bold">QA</div>
+                            <div class="text-xs"><strong>Process-oriented (Quá trình)</strong>. Tập trung ngăn ngừa lỗi (Prevention). Trách nhiệm của mọi người.</div>
+                        </div>
+                        <div class="flex gap-4 p-4 border rounded-2xl">
+                            <div class="text-rose-600 font-bold">QC</div>
+                            <div class="text-xs"><strong>Product-oriented (Sản phẩm)</strong>. Tập trung tìm và sửa lỗi (Testing là một phần của QC).</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="interview-tip p-6 rounded-3xl">
+                    <h4 class="font-bold text-amber-900 mb-3"><i class="fas fa-lightbulb mr-2 text-amber-500"></i> Tip: Testing đóng góp gì vào thành công?</h4>
+                    <p class="text-xs leading-relaxed text-amber-800">
+                        1. Giúp phát hiện lỗi sớm (giảm chi phí).<br>
+                        2. Cung cấp thông tin để đưa ra quyết định "Go/No-go".<br>
+                        3. Đảm bảo tuân thủ các quy định pháp lý/hợp đồng.<br>
+                        4. Thay mặt người dùng đánh giá hệ thống trong suốt SDLC.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.3 Testing Principles -->
+        <section id="1.3" class="mb-16 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <h3 class="text-2xl font-bold">1.3 Bảy nguyên tắc kiểm thử (7 Principles)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border hover:border-blue-500 transition-colors">
+                    <div class="text-blue-500 font-black text-2xl mb-2">01</div>
+                    <h5 class="font-bold text-sm mb-2 uppercase">Testing shows the presence of defects</h5>
+                    <p class="text-[11px] text-slate-500">Kiểm thử chỉ ra sự có mặt của lỗi, chứ không chứng minh sản phẩm KHÔNG CÓ LỖI.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border hover:border-blue-500 transition-colors">
+                    <div class="text-blue-500 font-black text-2xl mb-2">02</div>
+                    <h5 class="font-bold text-sm mb-2 uppercase">Exhaustive testing is impossible</h5>
+                    <p class="text-[11px] text-slate-500">Kiểm thử tất cả mọi thứ là bất khả thi. Hãy tập trung vào rủi ro và ưu tiên.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border hover:border-blue-500 transition-colors">
+                    <div class="text-blue-500 font-black text-2xl mb-2">03</div>
+                    <h5 class="font-bold text-sm mb-2 uppercase">Early testing saves time and money</h5>
+                    <p class="text-[11px] text-slate-500">Hãy bắt đầu test càng sớm càng tốt (Review spec, design) để giảm chi phí.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border hover:border-blue-500 transition-colors">
+                    <div class="text-blue-500 font-black text-2xl mb-2">04</div>
+                    <h5 class="font-bold text-sm mb-2 uppercase">Defects cluster together</h5>
+                    <p class="text-[11px] text-slate-500">Lỗi thường tập trung ở một số module chính (Nguyên lý Pareto 80/20).</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border hover:border-blue-500 transition-colors">
+                    <div class="text-blue-500 font-black text-2xl mb-2">05</div>
+                    <h5 class="font-bold text-sm mb-2 uppercase">Tests wear out (Pesticide Paradox)</h5>
+                    <p class="text-[11px] text-slate-500">Nếu lặp đi lặp lại cùng một bộ test case, chúng sẽ không tìm thấy lỗi mới.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border hover:border-blue-500 transition-colors">
+                    <div class="text-blue-500 font-black text-2xl mb-2">06</div>
+                    <h5 class="font-bold text-sm mb-2 uppercase">Testing is context dependent</h5>
+                    <p class="text-[11px] text-slate-500">Test app thương mại điện tử khác hoàn toàn test app máy bay hay y tế.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border hover:border-blue-500 transition-colors">
+                    <div class="text-blue-500 font-black text-2xl mb-2">07</div>
+                    <h5 class="font-bold text-sm mb-2 uppercase">Absence-of-defects fallacy</h5>
+                    <p class="text-[11px] text-slate-500">Hết lỗi không có nghĩa là sản phẩm thành công nếu nó không đáp ứng đúng nhu cầu người dùng.</p>
+                </div>
+                <div class="bg-blue-600 p-5 rounded-2xl text-white flex items-center justify-center text-center">
+                    <p class="text-xs font-bold uppercase tracking-widest italic">Học thuộc 7 điều này là có ít nhất 1-2 câu trong đề thi!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.4 Test Activities -->
+        <section id="1.4" class="mb-16 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <h3 class="text-2xl font-bold">1.4 Quy trình, Tài liệu & Vai trò</h3>
+            </div>
+
+            <!-- Test Activities Timeline -->
+            <div class="bg-white p-10 rounded-[2.5rem] card-shadow mb-8 relative overflow-hidden">
+                <h4 class="font-bold mb-8 flex items-center gap-2 text-blue-600 uppercase text-xs tracking-widest"><i class="fas fa-stream"></i> Quy trình kiểm thử (Test Process)</h4>
+                <div class="space-y-8 relative">
+                    <div class="border-l-2 border-slate-100 absolute left-3 top-2 h-[90%] z-0"></div>
+                    
+                    <div class="relative z-10 flex gap-6 items-start">
+                        <div class="w-6 h-6 bg-blue-600 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-blue-50">1</div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase">Planning (Lập kế hoạch)</h5>
+                            <p class="text-xs text-slate-500">Định nghĩa mục tiêu, cách tiếp cận, phạm vi.</p>
+                            <span class="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full mt-1 inline-block uppercase">Testware: Test Plan, Risk Register</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-6 items-start">
+                        <div class="w-6 h-6 bg-blue-600 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-blue-50">2</div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase">Analysis (Phân tích) - What to test?</h5>
+                            <p class="text-xs text-slate-500">Review test basis (Requirement). Định nghĩa Test Conditions.</p>
+                            <span class="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full mt-1 inline-block uppercase">Testware: Prioritized Test Conditions</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-6 items-start">
+                        <div class="w-6 h-6 bg-blue-600 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-blue-50">3</div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase">Design (Thiết kế) - How to test?</h5>
+                            <p class="text-xs text-slate-500">Tạo Test Case, Test Data, xác định môi trường.</p>
+                            <span class="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full mt-1 inline-block uppercase">Testware: Test Cases, Test Environment Specs</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-6 items-start">
+                        <div class="w-6 h-6 bg-blue-600 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-blue-50">4</div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase">Implementation (Thực hiện)</h5>
+                            <p class="text-xs text-slate-500">Tạo Test Scripts, gom Test Cases vào Test Suites, chuẩn bị môi trường.</p>
+                            <span class="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full mt-1 inline-block uppercase">Testware: Test Suites, Test Procedures, Automated Scripts</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-6 items-start">
+                        <div class="w-6 h-6 bg-blue-600 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-blue-50">5</div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase">Execution (Thực thi)</h5>
+                            <p class="text-xs text-slate-500">Chạy test, so sánh thực tế vs mong đợi, log kết quả.</p>
+                            <span class="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full mt-1 inline-block uppercase">Testware: Test Logs, Defect Reports</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-6 items-start">
+                        <div class="w-6 h-6 bg-blue-600 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold ring-4 ring-blue-50">6</div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase">Completion (Kết thúc)</h5>
+                            <p class="text-xs text-slate-500">Đóng các báo cáo, lưu trữ testware, bài học kinh nghiệm.</p>
+                            <span class="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full mt-1 inline-block uppercase">Testware: Test Completion Report, Lessons Learned</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traceability & Roles -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-indigo-50 p-8 rounded-[2.5rem] border border-indigo-100">
+                    <h4 class="font-bold mb-4 text-indigo-900"><i class="fas fa-link mr-2"></i> Khả năng truy xuất (Traceability)</h4>
+                    <p class="text-xs text-indigo-800 mb-4 leading-relaxed">Kết nối các yếu tố từ Requirement → Test Case → Test Result → Defect. Tại sao nó quan trọng?</p>
+                    <ul class="text-[11px] space-y-2 text-indigo-700 font-medium">
+                        <li>• Đánh giá mức độ bao phủ (Coverage)</li>
+                        <li>• Phân tích tác động của thay đổi (Impact Analysis)</li>
+                        <li>• Phục vụ việc Audits (Kiểm tra tuân thủ)</li>
+                        <li>• Giúp báo cáo rõ ràng hơn cho Stakeholder</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-[2.5rem] text-white">
+                    <h4 class="font-bold mb-6 text-blue-400">Vai trò (Roles) trong Kiểm thử</h4>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="shrink-0 w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center"><i class="fas fa-user-tie"></i></div>
+                            <div>
+                                <h6 class="font-bold text-sm">Test Management Role</h6>
+                                <p class="text-[11px] opacity-70">Chịu trách nhiệm về quy trình, lập kế hoạch, giám sát và kiểm soát.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="shrink-0 w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center"><i class="fas fa-vial"></i></div>
+                            <div>
+                                <h6 class="font-bold text-sm">Testing Role</h6>
+                                <p class="text-[11px] opacity-70">Chịu trách nhiệm về mặt kỹ thuật: phân tích, thiết kế, cài đặt và thực thi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.5 Essential Skills -->
+        <section id="1.5" class="mb-16 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <h3 class="text-2xl font-bold">1.5 Kỹ năng & Sự độc lập</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Generic Skills -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200">
+                    <h4 class="font-bold text-blue-600 text-sm uppercase mb-4 tracking-widest">Kỹ năng cần thiết</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-600 uppercase">Analytical Thinking</span>
+                        <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-600 uppercase">Attention to Detail</span>
+                        <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-600 uppercase">Curiosity</span>
+                        <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-600 uppercase">Communication</span>
+                        <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-600 uppercase">Domain Knowledge</span>
+                        <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-600 uppercase">Critical Thinking</span>
+                    </div>
+                    <p class="mt-4 text-[10px] text-slate-500 italic">Tester thường phải là "người đưa tin xấu", nên kỹ năng giao tiếp khéo léo là cực kỳ quan trọng.</p>
+                </div>
+
+                <!-- Whole Team Approach -->
+                <div class="bg-blue-600 text-white p-6 rounded-3xl col-span-1">
+                    <h4 class="font-bold text-sm uppercase mb-3">Whole Team Approach</h4>
+                    <p class="text-xs mb-4 opacity-90 italic">"Mọi người trong team chịu trách nhiệm về chất lượng."</p>
+                    <ul class="text-[11px] space-y-2 opacity-80">
+                        <li><i class="fas fa-plus mr-1"></i> Tăng cường giao tiếp/synergy.</li>
+                        <li><i class="fas fa-plus mr-1"></i> Tận dụng đa dạng kỹ năng.</li>
+                        <li><i class="fas fa-plus mr-1"></i> Chia sẻ trách nhiệm chất lượng.</li>
+                    </ul>
+                </div>
+
+                <!-- Independence -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200">
+                    <h4 class="font-bold text-rose-600 text-sm uppercase mb-4 tracking-widest">Tính độc lập (Independence)</h4>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-green-50 rounded-xl text-[11px] text-green-800">
+                            <strong>Lợi ích:</strong> Phát hiện lỗi khác với Dev do không bị thiên kiến (bias), có thể thách thức các giả định của Stakeholder.
+                        </div>
+                        <div class="p-3 bg-rose-50 rounded-xl text-[11px] text-rose-800">
+                            <strong>Hạn chế:</strong> Có thể gây cô lập, thiếu giao tiếp, hoặc gây chậm trễ (bottleneck).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recap Checklist -->
+        <footer class="bg-white border-2 border-blue-600 rounded-[3rem] p-12 text-center">
+            <h2 class="text-2xl font-bold mb-4">Learning Objectives for Chapter 1</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-left max-w-4xl mx-auto">
+                <label class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                    <span class="text-xs font-semibold">Phân biệt được Testing & Debugging</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                    <span class="text-xs font-semibold">Thuộc lòng 7 nguyên tắc kiểm thử</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                    <span class="text-xs font-semibold">Hiểu Error → Defect → Failure</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                    <span class="text-xs font-semibold">Nhớ các hoạt động trong Test Process</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                    <span class="text-xs font-semibold">Biết sự khác nhau giữa QA và QC</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                    <span class="text-xs font-semibold">Giải thích được lợi ích của Traceability</span>
+                </label>
+            </div>
+        </footer>
+
+    </main>
+
+    <div class="py-10 text-center text-slate-400 text-[10px] uppercase tracking-widest">
+        Dành cho mục tiêu ôn thi ISTQB Foundation Level v4.0
+    </div>
+</body>
+</html>

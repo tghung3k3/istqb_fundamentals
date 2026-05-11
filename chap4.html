@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: Test Techniques</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap');
+        body { font-family: 'Lexend', sans-serif; scroll-behavior: smooth; }
+        .tech-card { @apply p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all; }
+        .badge-black { @apply bg-slate-900 text-white px-2 py-1 rounded text-[10px] font-bold; }
+        .badge-white { @apply bg-blue-100 text-blue-700 px-2 py-1 rounded text-[10px] font-bold border border-blue-200; }
+        .badge-exp { @apply bg-purple-100 text-purple-700 px-2 py-1 rounded text-[10px] font-bold border border-purple-200; }
+        .formula-box { @apply bg-slate-50 border-l-4 border-slate-400 p-4 font-mono text-sm my-4; }
+        .interview-qa { @apply bg-amber-50 border border-amber-200 p-4 rounded-xl mb-4; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Header -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="font-bold text-xl text-blue-600"><i class="fas fa-vial mr-2"></i>ISTQB Chapter 4</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#4.1" class="hover:text-blue-600">Tổng quan</a>
+                <a href="#4.2" class="hover:text-blue-600">Black-Box</a>
+                <a href="#4.3" class="hover:text-blue-600">White-Box</a>
+                <a href="#4.4" class="hover:text-blue-600">Experience-based</a>
+                <a href="#4.5" class="hover:text-blue-600">Collaboration</a>
+                
+            </nav>
+            <button class="bg-slate-300 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-900 transition-all">
+                <a href="index.html">🏠</a>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12">
+        
+        <!-- 4.1 OVERVIEW -->
+        <section id="4.1" class="mb-16">
+            <h2 class="text-3xl font-extrabold mb-8 flex items-center">
+                <span class="bg-blue-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 text-sm">4.1</span>
+                Phân loại Kỹ thuật Kiểm thử
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="tech-card border-t-4 border-t-slate-900">
+                    <span class="badge-black mb-3 inline-block">BLACK-BOX</span>
+                    <h3 class="font-bold mb-2">Specification-based</h3>
+                    <p class="text-sm text-slate-500">Dựa trên yêu cầu/đặc tả. Không cần biết code bên trong. <br><strong>Lợi ích:</strong> Test Case không đổi nếu code thay đổi nhưng logic giữ nguyên.</p>
+                </div>
+                <div class="tech-card border-t-4 border-t-blue-500">
+                    <span class="badge-white mb-3 inline-block">WHITE-BOX</span>
+                    <h3 class="font-bold mb-2">Structure-based</h3>
+                    <p class="text-sm text-slate-500">Dựa trên cấu trúc code, luồng dữ liệu. <br><strong>Lợi ích:</strong> Đo lường được mức độ bao phủ (Coverage) của code.</p>
+                </div>
+                <div class="tech-card border-t-4 border-t-purple-500">
+                    <span class="badge-exp mb-3 inline-block">EXPERIENCE-BASED</span>
+                    <h3 class="font-bold mb-2">Knowledge-based</h3>
+                    <p class="text-sm text-slate-500">Dựa trên kinh nghiệm, trực giác của Tester. <br><strong>Lợi ích:</strong> Tìm thấy lỗi mà các kỹ thuật máy móc bỏ qua.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.2 BLACK-BOX -->
+        <section id="4.2" class="mb-16">
+            <h2 class="text-3xl font-extrabold mb-8 flex items-center text-slate-800">
+                <span class="bg-slate-900 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 text-sm">4.2</span>
+                Kỹ thuật Hộp đen (Black-Box)
+            </h2>
+
+            <!-- 4.2.1 EP -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold mb-4 text-blue-700">4.2.1 Equivalence Partitioning (Phân vùng tương đương)</h3>
+                <p class="text-sm text-slate-600 mb-4">Chia dữ liệu thành các nhóm (Partitions) mà hệ thống xử lý giống hệt nhau. Chỉ cần test 1 giá trị đại diện cho mỗi nhóm.</p>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                    <p class="font-bold text-sm mb-2">💡 Ví dụ: Nhập tuổi (18 - 60)</p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex-1 min-w-[150px] p-3 bg-red-50 border border-red-100 rounded-lg text-center">
+                            <span class="text-[10px] font-bold text-red-600">INVALID</span><br>
+                            <span class="text-sm font-bold">Tuổi < 18</span><br>
+                            <span class="text-[10px] text-slate-400">Đại diện: 10</span>
+                        </div>
+                        <div class="flex-1 min-w-[150px] p-3 bg-green-50 border border-green-100 rounded-lg text-center">
+                            <span class="text-[10px] font-bold text-green-600">VALID</span><br>
+                            <span class="text-sm font-bold">18 &le; Tuổi &le; 60</span><br>
+                            <span class="text-[10px] text-slate-400">Đại diện: 30</span>
+                        </div>
+                        <div class="flex-1 min-w-[150px] p-3 bg-red-50 border border-red-100 rounded-lg text-center">
+                            <span class="text-[10px] font-bold text-red-600">INVALID</span><br>
+                            <span class="text-sm font-bold">Tuổi > 60</span><br>
+                            <span class="text-[10px] text-slate-400">Đại diện: 70</span>
+                        </div>
+                    </div>
+                    <p class="text-[15px] mt-4 text-slate-500 italic" style="color: green;">** Coverage = (Số vùng đã test / Tổng số vùng) x 100%</p>
+                </div>
+            </div>
+
+            <!-- 4.2.2 BVA -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold mb-4 text-blue-700">4.2.2 Boundary Value Analysis (Phân tích giá trị biên)</h3>
+                <p class="text-sm text-slate-600 mb-4">Tập trung vào các "cạnh" của vùng tương đương vì Dev dễ sai ở điều kiện dừng/vòng lặp.</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-900 text-white p-5 rounded-2xl">
+                        <h4 class="font-bold text-sm mb-3 text-blue-400">2-value BVA</h4>
+                        <p class="text-[11px] opacity-80 mb-3">Test: Biên & Láng giềng gần nhất ở vùng khác.</p>
+                        <div class="font-mono text-xs bg-slate-800 p-3 rounded">
+                            Ví dụ biên 18:<br>
+                            Test: 18 (Biên), 17 (Láng giềng)
+                        </div>
+                    </div>
+                    <div class="bg-blue-600 text-white p-5 rounded-2xl">
+                        <h4 class="font-bold text-sm mb-3">3-value BVA (Nghiêm ngặt hơn)</h4>
+                        <p class="text-[11px] opacity-80 mb-3">Test: Biên & Cả 2 láng giềng xung quanh.</p>
+                        <div class="font-mono text-xs bg-blue-700 p-3 rounded">
+                            Ví dụ biên 18:<br>
+                            Test: 17, 18, 19
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.2.3 Decision Table -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold mb-4 text-blue-700">4.2.3 Decision Table Testing (Bảng quyết định)</h3>
+                <p class="text-sm text-slate-600 mb-4">Dùng cho các logic nghiệp vụ phức tạp với nhiều điều kiện kết hợp.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-200">
+                                <th class="p-2 border">Conditions (Điều kiện)</th>
+                                <th class="p-2 border bg-blue-50">R1</th>
+                                <th class="p-2 border bg-blue-50">R2</th>
+                                <th class="p-2 border bg-blue-50">R3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2 border font-bold italic">User là VIP?</td>
+                                <td class="p-2 border">T</td>
+                                <td class="p-2 border">F</td>
+                                <td class="p-2 border">F</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border font-bold italic">Có mã giảm giá?</td>
+                                <td class="p-2 border">-</td>
+                                <td class="p-2 border">T</td>
+                                <td class="p-2 border">F</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-2 border font-bold text-blue-600 uppercase">Action: Giảm giá?</td>
+                                <td class="p-2 border font-bold">X</td>
+                                <td class="p-2 border font-bold">X</td>
+                                <td class="p-2 border"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-[11px] mt-2 text-slate-500">Ký hiệu: T (True), F (False), - (Irrelevant), X (Action occurs)</p>
+            </div>
+
+            <!-- 4.2.4 State Transition -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold mb-4 text-blue-700">4.2.4 State Transition Testing (Chuyển đổi trạng thái)</h3>
+                <p class="mb-6 text-sm">Kỹ thuật này dùng để kiểm tra cách hệ thống phản ứng với các sự kiện đầu vào bằng cách thay đổi từ trạng thái này sang trạng thái khác.</p>
+                
+                <!-- Visual Diagram Container -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm mb-6">
+                    <h4 class="text-center font-bold text-slate-400 uppercase text-[10px] tracking-widest mb-8">Sơ đồ chuyển đổi (State Transition Diagram)</h4>
+                    <div class="flex flex-wrap justify-center items-center gap-4">
+                        <div class="state-circle bg-blue-50 border-blue-500 text-blue-700">MỚI (S1)</div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[9px] font-bold text-slate-500 mb-1">Thanh toán thành công</span>
+                            <i class="fas fa-arrow-right text-blue-300 text-xl"></i>
+                        </div>
+                        <div class="state-circle bg-green-50 border-green-500 text-green-700 font-bold">ĐÃ TRẢ TIỀN (S2)</div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[9px] font-bold text-slate-500 mb-1">Giao hàng</span>
+                            <i class="fas fa-arrow-right text-green-300 text-xl"></i>
+                        </div>
+                        <div class="state-circle bg-slate-50 border-slate-400 text-slate-700 font-bold">ĐÃ GIAO (S3)</div>
+                    </div>
+                    
+                    <div class="flex justify-center mt-10 gap-20">
+                        <div class="flex flex-col items-center">
+                            <i class="fas fa-arrow-down text-red-200 text-xl"></i>
+                            <span class="text-[9px] font-bold text-slate-500 mt-1">Hủy đơn</span>
+                            <div class="state-circle bg-red-50 border-red-500 text-red-700 mt-2">HỦY (S4)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example Table -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-blue-800 text-sm mb-3 underline">Các loại độ phủ (Coverage):</h4>
+                        <ul class="space-y-3 text-[13px]">
+                            <li class="flex gap-2">
+                                <span class="font-bold text-blue-600">All States:</span> 
+                                <span>Phải đi qua S1, S2, S3, S4 ít nhất 1 lần.</span>
+                            </li>
+                            <li class="flex gap-2 border-t pt-2">
+                                <span class="font-bold text-blue-600">Valid Transitions:</span> 
+                                <span>Test các luồng đúng: S1&rarr;S2, S2&rarr;S3, S1&rarr;S4.</span>
+                            </li>
+                            <li class="flex gap-2 border-t pt-2">
+                                <span class="font-bold text-blue-600">Invalid Transitions:</span> 
+                                <span>Test các luồng vô lý: Đã giao (S3) thì không thể Hủy (S4).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-indigo-900 text-white p-5 rounded-xl shadow-lg">
+                        <h4 class="font-bold text-yellow-400 text-sm mb-3 italic">Ví dụ Kịch bản Test (Test Case):</h4>
+                        <div class="space-y-4 text-[12px]">
+                            <div class="bg-white/10 p-3 rounded-lg border border-white/20">
+                                <p class="font-bold text-yellow-200 mb-1">TC01: Luồng mua hàng thành công</p>
+                                <p><strong>Bước:</strong> Tạo đơn &rarr; Trả tiền &rarr; Giao hàng.</p>
+                                <p><strong>Trạng thái:</strong> S1 &rarr; S2 &rarr; S3 (Hợp lệ).</p>
+                            </div>
+                            <div class="bg-red-500/20 p-3 rounded-lg border border-red-400/30">
+                                <p class="font-bold text-red-200 mb-1">TC02: Kiểm tra tính logic (Negative)</p>
+                                <p><strong>Bước:</strong> Đang ở S3 (Đã giao), bấm nút "Hủy đơn".</p>
+                                <p><strong>Kết quả:</strong> Hệ thống báo lỗi, vẫn ở S3 (Invalid transition).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.3 WHITE-BOX -->
+        <section id="4.3" class="mb-16">
+            <div class="bg-blue-50 p-8 rounded-[2.5rem] border border-blue-100">
+                <h2 class="text-3xl font-extrabold mb-8 flex items-center text-blue-900">
+                    <span class="bg-blue-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 text-sm">4.3</span>
+                    Kỹ thuật Hộp trắng (White-Box)
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl">
+                        <h4 class="font-bold text-sm mb-4 flex items-center"><i class="fas fa-code mr-2 text-blue-500"></i> Statement Testing</h4>
+                        <p class="text-xs text-slate-500 mb-4">Mục tiêu: Chạy qua mọi dòng code (executable statements) ít nhất 1 lần.</p>
+                        <div class="formula-box">Coverage = (Statements executed / Total statements) %</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl">
+                        <h4 class="font-bold text-sm mb-4 flex items-center"><i class="fas fa-code-branch mr-2 text-blue-500"></i> Branch Testing</h4>
+                        <p class="text-xs text-slate-500 mb-4">Mục tiêu: Chạy qua mọi nhánh của các câu lệnh rẽ nhánh (if, switch, loop) - True/False.</p>
+                        <div class="formula-box">Coverage = (Branches executed / Total branches) %</div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-blue-600 text-white p-5 rounded-2xl text-xs leading-relaxed">
+                    <i class="fas fa-star mr-2"></i> <strong>Lưu ý quan trọng:</strong> 100% Branch Coverage đảm bảo 100% Statement Coverage, nhưng chiều ngược lại thì không chắc chắn.
+                </div>
+            </div>
+            <header class="mb-10">
+                <br>
+                <p class="text-slate-600 italic font-bold flex" style="color: red;">Tại sao test hết các dòng code vẫn chưa đủ an toàn?</p>
+            </header>
+            <!-- 1. Đoạn Code Ví Dụ -->
+        <div class="bg-slate-900 rounded-2xl p-6 shadow-xl mb-8">
+            <h2 class="text-white text-sm font-bold mb-4 flex items-center">
+                <i class="fas fa-terminal mr-2 text-green-400"></i> ĐOẠN CODE KIỂM TRA (JavaScript)
+            </h2>
+            <pre class="text-blue-300 text-sm leading-relaxed">
+<span class="text-slate-500">1:</span> function calculateDiscount(price, isMember) {
+<span class="text-slate-500">2:</span>    let discount = 0;
+<span class="text-slate-500">3:</span>    <span class="text-yellow-400">if (isMember) {</span>
+<span class="text-slate-500">4:</span>        discount = 0.1; <span class="text-slate-500">// Giảm 10%</span>
+<span class="text-slate-500">5:</span>    <span class="text-yellow-400">}</span>
+<span class="text-slate-500">6:</span>    console.log("Áp dụng giảm giá: " + discount);
+<span class="text-slate-500">7:</span>    return price * (1 - discount);
+<span class="text-slate-500">8:</span> }</pre>
+        </div>
+
+        <!-- 2. So sánh kịch bản -->
+        <div class="grid md:grid-cols-2 gap-8 mb-10">
+            
+            <!-- Statement Testing -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center mb-4 text-blue-600">
+                    <i class="fas fa-list-ol mr-2"></i>
+                    <h3 class="font-bold">1. Statement Testing</h3>
+                </div>
+                <p class="text-xs text-slate-500 mb-4 italic">"Tôi muốn chạy qua tất cả các dòng từ 1 đến 8 ít nhất một lần."</p>
+                
+                <div class="bg-slate-50 p-4 rounded-xl mb-4">
+                    <p class="text-[11px] font-bold text-slate-400 mb-2 uppercase">Chỉ cần 1 Test Case:</p>
+                    <div class="text-xs font-bold text-blue-700">TC1: price=100, isMember=true</div>
+                </div>
+
+                <div class="space-y-1 text-[10px] font-mono">
+                    <div class="executed p-1">Line 1-2: Init</div>
+                    <div class="executed p-1">Line 3: IF (True)</div>
+                    <div class="executed p-1">Line 4: Assign discount</div>
+                    <div class="executed p-1">Line 6-8: Return</div>
+                </div>
+                <div class="mt-4 text-center p-2 bg-green-500 text-white rounded-lg font-bold text-sm">
+                    100% Statement Coverage
+                </div>
+            </div>
+
+            <!-- Branch Testing -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center mb-4 text-purple-600">
+                    <i class="fas fa-code-branch mr-2"></i>
+                    <h3 class="font-bold">2. Branch Testing</h3>
+                </div>
+                <p class="text-xs text-slate-500 mb-4 italic">"Tôi muốn test cả khi điều kiện IF Đúng VÀ khi nó Sai."</p>
+                
+                <div class="bg-slate-50 p-4 rounded-xl mb-4">
+                    <p class="text-[11px] font-bold text-slate-400 mb-2 uppercase">Cần 2 Test Case:</p>
+                    <div class="text-xs font-bold text-blue-700">TC1: isMember=true (Nhánh True)</div>
+                    <div class="text-xs font-bold text-purple-700 mt-1">TC2: isMember=false (Nhánh False)</div>
+                </div>
+
+                <div class="relative border-2 border-dashed border-slate-200 p-4 rounded-xl">
+                    <div class="branch-label border-green-500 text-green-600">Nhánh TRUE (Đã test)</div>
+                    <div class="text-[10px] text-slate-400 italic">Code chạy vào Line 4</div>
+                </div>
+                <div class="relative border-2 border-dashed border-slate-200 p-4 rounded-xl mt-4">
+                    <div class="branch-label border-red-500 text-red-600">Nhánh FALSE (Đã test)</div>
+                    <div class="text-[10px] text-slate-400 italic">Code nhảy từ Line 3 xuống Line 6</div>
+                </div>
+
+                <div class="mt-4 text-center p-2 bg-purple-600 text-white rounded-lg font-bold text-sm">
+                    100% Branch Coverage
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Giải đáp câu hỏi: Tại sao Branch mạnh hơn? -->
+        <div class="bg-blue-900 text-white p-8 rounded-[2rem] shadow-2xl relative overflow-hidden">
+            <i class="fas fa-shield-alt absolute -right-10 -bottom-10 text-[12rem] opacity-10"></i>
+            <h2 class="text-xl font-bold mb-6 text-yellow-400">Vì sao Branch mạnh hơn?</h2>
+            
+            <div class="space-y-4 text-sm leading-relaxed">
+                <p>
+                    Trong ví dụ trên, nếu bạn chỉ làm <strong>Statement Testing</strong>, bạn chỉ cần 1 Test Case (isMember = true). 
+                    Hệ thống báo "100% Coverage", bạn yên tâm đi ngủ.
+                </p>
+                <div class="bg-white/10 p-4 rounded-xl border border-white/20">
+                    <p class="font-bold text-red-300">NHƯNG CÓ MỘT LỖI TIỀM ẨN:</p>
+                    <p>Nếu trường hợp <code class="text-yellow-200">isMember = false</code> bị lỗi (ví dụ: biến <code class="text-yellow-200">discount</code> không được khởi tạo đúng), Statement Testing sẽ <strong>KHÔNG BAO GIỜ</strong> phát hiện ra vì nó không bắt buộc phải chạy qua nhánh False.</p>
+                </div>
+                <p class="font-bold text-green-300">
+                    <i class="fas fa-check-circle mr-1"></i> Branch Testing ép bạn phải test cả 2 ngả đường. Do đó, nó bao phủ luôn cả các dòng lệnh, nhưng thêm cả các logic "không làm gì" (nhánh False mà không có else).
+                </p>
+            </div>
+        </div>
+
+        <!-- 4. Giải thích công thức -->
+        <div class="mt-10 grid md:grid-cols-2 gap-6">
+            <div class="p-6 bg-white rounded-2xl border border-slate-200">
+                <h4 class="font-bold text-sm mb-3">Công thức Statement</h4>
+                <div class="bg-slate-100 p-3 rounded-lg font-mono text-[11px]">
+                    (Số dòng đã chạy / Tổng số dòng có thể chạy) * 100
+                </div>
+                <p class="text-[10px] mt-2 text-slate-500">Dòng "có thể chạy" là dòng code thực thi (không tính comment, dòng trống, ngoặc nhọn đóng).</p>
+            </div>
+            <div class="p-6 bg-white rounded-2xl border border-slate-200">
+                <h4 class="font-bold text-sm mb-3">Công thức Branch</h4>
+                <div class="bg-slate-100 p-3 rounded-lg font-mono text-[11px]">
+                    (Số nhánh đã chạy / Tổng số nhánh quyết định) * 100
+                </div>
+                <p class="text-[10px] mt-2 text-slate-500">Mỗi câu lệnh <code class="text-blue-600">if</code> được tính là 2 nhánh (True và False), bất kể có <code class="text-blue-600">else</code> hay không.</p>
+            </div>
+        </div>
+
+        <!-- Summary Table -->
+        <div class="mt-10 bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+            <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 border-b">
+                    <tr>
+                        <th class="p-4">Đặc điểm</th>
+                        <th class="p-4 text-blue-600">Statement Coverage</th>
+                        <th class="p-4 text-purple-600">Branch Coverage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b">
+                        <td class="p-4 font-bold">Đối tượng</td>
+                        <td class="p-4">Các dòng lệnh đơn lẻ</td>
+                        <td class="p-4">Các điểm rẽ nhánh (Decision points)</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="p-4 font-bold">Độ mạnh</td>
+                        <td class="p-4">Thấp (Yếu hơn)</td>
+                        <td class="p-4">Cao (Mạnh hơn)</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold">Quan hệ</td>
+                        <td class="p-4 italic">Không đảm bảo Branch coverage</td>
+                        <td class="p-4 font-bold">Đảm bảo 100% Statement coverage</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </section>
+
+        <!-- 4.4 EXPERIENCE-BASED -->
+        <section id="4.4" class="mb-16">
+            <h2 class="text-3xl font-extrabold mb-8 flex items-center">
+                <span class="bg-purple-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 text-sm">4.4</span>
+                Kỹ thuật dựa trên Kinh nghiệm
+            </h2>
+            <div class="space-y-4">
+                <div class="p-6 bg-white border rounded-2xl flex gap-6 items-start">
+                    <div class="bg-purple-100 p-3 rounded-xl text-purple-600"><i class="fas fa-brain"></i></div>
+                    <div>
+                        <h4 class="font-bold">Error Guessing (Đoán lỗi)</h4>
+                        <p class="text-sm text-slate-500 mt-1">Dựa trên kiến thức về các lỗi mà Dev thường mắc phải hoặc các lỗi phổ biến ở các app tương tự.</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-white border rounded-2xl flex gap-6 items-start">
+                    <div class="bg-purple-100 p-3 rounded-xl text-purple-600"><i class="fas fa-compass"></i></div>
+                    <div>
+                        <h4 class="font-bold">Exploratory Testing (Kiểm thử thăm dò)</h4>
+                        <p class="text-sm text-slate-500 mt-1">Vừa thiết kế, vừa thực hiện, vừa học về hệ thống. Thường dùng <strong>Session-based testing</strong> với <strong>Test Charter</strong> (mục tiêu test).</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-white border rounded-2xl flex gap-6 items-start">
+                    <div class="bg-purple-100 p-3 rounded-xl text-purple-600"><i class="fas fa-tasks"></i></div>
+                    <div>
+                        <h4 class="font-bold">Checklist-based Testing</h4>
+                        <p class="text-sm text-slate-500 mt-1">Sử dụng danh sách các hạng mục cần kiểm tra dựa trên kinh nghiệm hoặc hiểu biết về rủi ro của người dùng.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.5 COLLABORATION -->
+        <section id="4.5" class="mb-16">
+            <h2 class="text-3xl font-extrabold mb-8 flex items-center">
+                <span class="bg-green-600 text-white w-10 h-10 rounded-lg flex items-center justify-center mr-4 text-sm">4.5</span>
+                Tiếp cận dựa trên Sự cộng tác (Agile)
+            </h2>
+            
+            <!-- User Story -->
+            <div class="bg-green-50 p-6 rounded-2xl border border-green-100 mb-8">
+                <h4 class="font-bold text-green-800 mb-4 italic">3 C's of User Story:</h4>
+                <div class="grid md:grid-cols-3 gap-4 text-center">
+                    <div class="bg-white p-4 rounded-xl border border-green-200">
+                        <div class="font-bold text-green-600 mb-1">CARD</div>
+                        <p class="text-[10px] text-slate-400 uppercase">Mô tả trên thẻ/tài liệu</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-green-200">
+                        <div class="font-bold text-green-600 mb-1">CONVERSATION</div>
+                        <p class="text-[10px] text-slate-400 uppercase">Trao đổi để hiểu sâu</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-green-200">
+                        <div class="font-bold text-green-600 mb-1">CONFIRMATION</div>
+                        <p class="text-[10px] text-slate-400 uppercase">Acceptance Criteria (AC)</p>
+                    </div>
+                </div>
+                <p class="text-[11px] mt-6 text-slate-500 italic">Tiêu chuẩn User Story tốt: <strong>INVEST</strong> (Independent, Negotiable, Valuable, Estimable, Small, Testable).</p>
+            </div>
+
+            <!-- ATDD -->
+            <div class="bg-slate-900 text-white p-8 rounded-3xl">
+                <h4 class="text-xl font-bold mb-4 text-green-400">ATDD (Acceptance Test-driven Development)</h4>
+                <p class="text-sm opacity-80 mb-6">Mô hình "Test-First": Viết Test Case trước khi viết Code. Quy trình:</p>
+                <div class="space-y-4 text-xs">
+                    <div class="flex items-center"><span class="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 font-bold">1</span> Thảo luận User Story & Acceptance Criteria (Workshop).</div>
+                    <div class="flex items-center"><span class="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 font-bold">2</span> Tạo Test Cases (Ví dụ thực tế).</div>
+                    <div class="flex items-center"><span class="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 font-bold">3</span> Implement Code cho đến khi Pass các Test Case này.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Preparation -->
+        <section class="mt-20">
+            <h2 class="text-2xl font-bold mb-6 text-amber-600"><i class="fas fa-user-tie mr-2"></i>Góc Phỏng vấn (Interview Q&A)</h2>
+            
+            <div class="interview-qa">
+                <p class="font-bold text-sm">Q: Sự khác biệt giữa EP và BVA là gì?</p>
+                <p class="text-sm text-slate-600 mt-2">A: EP chia dữ liệu thành các nhóm để giảm số lượng test case (chỉ chọn 1 giá trị đại diện). BVA tập trung vào các giá trị tại biên của các nhóm đó vì Dev thường sai sót tại các điều kiện biên (VD: nhầm giữa &lt; và &le;).</p>
+            </div>
+
+            <div class="interview-qa">
+                <p class="font-bold text-sm">Q: Khi nào nên sử dụng Exploratory Testing?</p>
+                <p class="text-sm text-slate-600 mt-2">A: Khi tài liệu đặc tả thiếu hoặc không đầy đủ, khi có áp lực thời gian lớn, hoặc khi muốn bổ sung cho các kỹ thuật test chính quy để tìm ra các lỗi ngẫu nhiên/phức tạp.</p>
+            </div>
+
+            <div class="interview-qa">
+                <p class="font-bold text-sm">Q: Tại sao 100% Statement coverage chưa đủ?</p>
+                <p class="text-sm text-slate-600 mt-2">A: Vì nó chỉ đảm bảo mỗi dòng lệnh được chạy qua, nhưng nó không kiểm tra các nhánh logic không được thực hiện (VD: nhánh Else nếu chỉ có If). Branch coverage bao phủ tốt hơn vì nó kiểm tra cả các kết quả rẽ nhánh.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 py-12 text-center text-slate-400 text-sm border-t">
+        <p>&copy; 2024 ISTQB Foundation Study Guide - Chapter 4</p>
+        <p class="mt-2">Được thiết kế để nắm vững kỹ thuật test trong thời gian ngắn nhất.</p>
+    </footer>
+
+</body>
+</html>
